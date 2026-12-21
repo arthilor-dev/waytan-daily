@@ -675,7 +675,7 @@ function draw() {
     $('h-kp').innerHTML = [[h.ord, fmt(ord)], [MES ? {es:'Órdenes por día (promedio del mes)',en:'Orders per day (month average)',zh:'日均订单（当月）'}[L] : h.ppd, fmt(ppdM,1)], [h.hrs, fmt(hrs,1) + ' ' + h.h], [h.p24, fmt(p24,1) + '%']].map(([k,v]) => `<div><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div></div>`).join('');
     const ms = Math.max(...sem.map(x => +x.ordenes), 1);
     $('h-sem').innerHTML = bars(sem.map(x => ({l:fd(x.semana), v:+x.ordenes, c:'var(--ink)', t:`<b>${fmt(x.ordenes)}</b> ${esc(t.ord)}`})), ms);
-    $('h-lt').innerHTML = bars(sem.map(x => ({l:fd(x.semana), v:+x.horas_prom, c: x.pct_24h >= 95 ? 'var(--ok)' : 'var(--acc)', t:`<b>${fmt(x.horas_prom,1)} h</b> · ${fmt(x.pct_24h,0)}%`})), Math.max(...sem.map(x => +x.horas_prom), 1));
+    $('h-lt').innerHTML = bars(sem.filter(x => +x.horas_prom > 0).map(x => ({l:fd(x.semana), v:+x.horas_prom, c: x.pct_24h >= 95 ? 'var(--ok)' : 'var(--acc)', t:`<b>${fmt(x.horas_prom,1)} h</b> · ${fmt(x.pct_24h,0)}%`})), Math.max(...sem.map(x => +x.horas_prom), 1));
     const es = HV.hist_estado.filter(x => x.cliente === HC).sort((a,b) => b.ordenes - a.ordenes).slice(0,12);
     $('h-est').innerHTML = bars(es.map(x => ({l:x.estado, v:+x.ordenes, c:'var(--acc)', t:`<b>${fmt(x.ordenes)}</b>`})), Math.max(...es.map(x => +x.ordenes), 1));
     const hr = HV.hist_hora.filter(x => x.cliente === HC).sort((a,b) => a.hora - b.hora);
