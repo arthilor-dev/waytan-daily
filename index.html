@@ -113,6 +113,11 @@ tr.on td{background:color-mix(in srgb,var(--acc) 10%,transparent)}
 .xg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.18);margin-top:12px}
 @media(max-width:1100px){.xg{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.xg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .xg div.c{background:rgba(16,39,92,.55);padding:14px 16px}.xg .k{font-size:13px;color:#d3def2}.xg .v{font-size:clamp(28px,3.4vw,40px);font-weight:700;color:var(--cy);line-height:1.1;font-variant-numeric:tabular-nums}.xg .d{font-size:13px;color:#a9bbdc}
+.gen .gn-days{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}.gen .gn-days button{flex:none;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;color:inherit}.gen .gn-days button.on{background:#10275c;color:#fff;border-color:#10275c}
+.gen .gn-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0}.gen .gn-k>div{border:1px solid var(--line);border-radius:8px;padding:10px 12px}.gen .gn-k .k{font-size:12px;color:var(--mute)}.gen .gn-k .v{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}.gen .gn-k .ok .v{color:#1f9d55}.gen .gn-k .pe .v{color:#b07d00}.gen .gn-k .cx .v{color:#c8102e}
+.gen .gn-bar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 8px}.gen .gn-bar input{flex:1;min-width:200px;padding:9px 12px;border:1px solid var(--line);border-radius:6px;font:inherit}.gen .gn-bar button{padding:9px 14px;border:0;border-radius:6px;background:#c8102e;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.gen .gn-t td,.gen .gn-t th{white-space:nowrap;font-size:13px}.gen .gn-t tr.cx td{color:#c8102e;text-decoration:line-through}.gen .gn-t tr.cx td:last-child{text-decoration:none;font-weight:700}.gen .st{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px}.gen .st.ok{background:#e3f5ea;color:#1f7a45}.gen .st.pe{background:#fff3d6;color:#8a6200}.gen .st.cx{background:#fde4e7;color:#c8102e}
+.gen .gn-more{text-align:center;margin-top:10px}.gen .gn-more button{border:1px solid var(--line);background:var(--panel);padding:7px 16px;border-radius:6px;font:inherit;cursor:pointer;color:inherit}
 .t-GRANDE{background:var(--big)}.t-MEDIANO{background:var(--mid);color:#10275c}.t-CHICO{background:var(--sml)}
 details{margin-top:20px;color:var(--mute);font-size:14px}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
@@ -192,6 +197,18 @@ footer{color:var(--mute);font-size:13px;padding:0 0 32px}
       <div id="pq-dia"></div>
       <div class="exp"><button type="button" id="ex-ord">⬇ <span class="es">Exportar órdenes</span><span class="en">Export orders</span><span class="zh">导出订单</span></button></div>
       <div class="scroll"><table style="margin-top:12px"><thead><tr id="h-paq-th"></tr></thead><tbody id="h-paq-tb"></tbody></table></div>
+    </section>
+    <section data-g="hoy" class="card full gen">
+      <h2><span class="es">Reporte general del día</span><span class="en">Daily general report</span><span class="zh">每日总报表</span></h2>
+      <p class="sub"><span class="es">Todas las órdenes del día con su guía, paquetería y estado. Busca por orden, guía, referencia o SKU.</span><span class="en">Every order of the day with tracking, carrier and status. Search by order, tracking, reference or SKU.</span><span class="zh">当天所有订单及运单号、快递和状态。可按订单号、运单号、参考号或SKU搜索。</span></p>
+      <div class="gn-top"><div class="gn-days" id="gn-days"></div></div>
+      <div class="gn-k" id="gn-k"></div>
+      <div class="gn-two">
+        <div class="scroll"><table><thead><tr id="gn-mx-h"></tr></thead><tbody id="gn-mx"></tbody></table></div>
+      </div>
+      <div class="gn-bar"><input id="gn-q" type="search" autocomplete="off"><button type="button" id="gn-dl">⬇ <span class="es">Descargar general del día</span><span class="en">Download daily report</span><span class="zh">下载当日总表</span></button></div>
+      <div class="scroll"><table class="gn-t"><thead><tr id="gn-h"></tr></thead><tbody id="gn-b"></tbody></table></div>
+      <div class="gn-more" id="gn-more"></div>
     </section>
     <section data-g="hoy" class="op card">
       <h2><span class="es">Carga por surtidor</span><span class="en">Workload by picker</span><span class="zh">拣货员工作量</span></h2>
@@ -767,6 +784,58 @@ function draw() {
 }
 document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => { TAB = b.dataset.t; document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); document.body.classList.remove('t-hoy','t-inv','t-det','t-hist'); document.body.classList.add('t-' + TAB); window.scrollTo(0, 0); }));
 document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => { L = b.dataset.l; try { localStorage.setItem('kpi-surtido-lang', L); } catch(e) {} draw(); }));
+let GD = '', GN = 30, GQ = '';
+function genRows(day) {
+  const OM = {}; (DATA.ordenes || []).forEach(x => { OM[x.orden] = x; });
+  const DS = (DATA.despachos || []).filter(x => x.fecha === day), vis = new Set((DATA.despachos || []).map(x => x.orden));
+  const CX = (DATA.canceladas || []).filter(x => x.fecha === day), cxs = new Set((DATA.canceladas || []).map(x => x.orden));
+  const ok = c => CLI === 'TODOS' || c === CLI;
+  return DS.filter(x => ok(x.cliente)).map(x => { const o = OM[x.orden] || {}; return {fecha: x.fecha, orden: x.orden, referencia: x.referencia || o.referencia || '', guia: x.guia || o.guia || '', paqueteria: x.paqueteria, cliente: x.cliente, canal: x.canal, skus: o.skus || '', piezas: o.piezas || '', kg: x.kg, pl: o.picking_list || '', horas: x.horas, st: 0}; })
+    .concat((DATA.ordenes || []).filter(x => x.fecha === day && ok(x.cliente) && !vis.has(x.orden) && !cxs.has(x.orden)).map(x => ({fecha: x.fecha, orden: x.orden, referencia: x.referencia, guia: x.guia, paqueteria: x.paqueteria, cliente: x.cliente, canal: x.canal, skus: x.skus, piezas: x.piezas, kg: x.kg, pl: x.picking_list, horas: '', st: 1})))
+    .concat(CX.filter(x => ok(x.cliente)).map(x => ({fecha: x.fecha, orden: x.orden, referencia: x.referencia || '', guia: x.guia || '', paqueteria: x.paqueteria || '', cliente: x.cliente, canal: x.canal || '', skus: x.skus || '', piezas: x.piezas || '', kg: '', pl: '', horas: '', st: 2})))
+    .sort((a, b) => a.st - b.st || (a.orden < b.orden ? -1 : 1));
+}
+function drawGen() {
+  if (!$('gn-b')) return;
+  const loc = T[L].loc, W = {es:{st:['Despachada','Por despachar','Cancelada'], k:['Órdenes','Piezas','kg','Despachadas','Por despachar','Canceladas'], h:['Orden','Referencia','Guía','Paquetería','Cliente','Canal','SKUs','Piezas','kg','Estado'], cli:'Cliente', tot:'Total', q:'Buscar orden, guía, referencia o SKU…', more:'Ver todas', none:'Sin órdenes ese día'},
+    en:{st:['Shipped','To ship','Cancelled'], k:['Orders','Pieces','kg','Shipped','To ship','Cancelled'], h:['Order','Reference','Tracking','Carrier','Client','Channel','SKUs','Pieces','kg','Status'], cli:'Client', tot:'Total', q:'Search order, tracking, reference or SKU…', more:'Show all', none:'No orders that day'},
+    zh:{st:['已发货','待发货','已取消'], k:['订单','件数','公斤','已发货','待发货','已取消'], h:['订单','参考号','运单号','快递','客户','渠道','SKU','件数','公斤','状态'], cli:'客户', tot:'合计', q:'搜索订单号、运单号、参考号或SKU…', more:'显示全部', none:'当天没有订单'}}[L];
+  const all = [...new Set([...(DATA.despachos || []), ...(DATA.ordenes || []), ...(DATA.canceladas || [])].map(x => x.fecha))].filter(f => !MES || f.slice(0,7) === MES).sort().reverse().slice(0, 31);
+  if (!all.includes(GD)) GD = all[0] || '';
+  const fl = f => new Date(f + 'T12:00:00Z').toLocaleDateString(loc, {weekday:'short', day:'numeric', month:'short', timeZone:'UTC'});
+  $('gn-days').innerHTML = all.map(f => `<button type="button" data-f="${f}" class="${f === GD ? 'on' : ''}">${esc(fl(f))}</button>`).join('');
+  $('gn-days').querySelectorAll('button').forEach(b => b.onclick = () => { GD = b.dataset.f; GN = 30; drawGen(); });
+  const R = genRows(GD), fmt = (v, d=0) => (+v || 0).toLocaleString(loc, {maximumFractionDigits:d});
+  const n = s => R.filter(x => x.st === s).length;
+  $('gn-k').innerHTML = [[W.k[0], fmt(R.length), ''], [W.k[1], fmt(R.reduce((a,x) => a + (+x.piezas || 0), 0)), ''], [W.k[2], fmt(R.reduce((a,x) => a + (+x.kg || 0), 0), 1), ''], [W.k[3], fmt(n(0)), 'ok'], [W.k[4], fmt(n(1)), 'pe'], [W.k[5], fmt(n(2)), 'cx']]
+    .map(([k, v, c]) => `<div class="${c}"><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div></div>`).join('');
+  const act = R.filter(x => x.st !== 2), pqs = [...new Set(act.map(x => x.paqueteria || '—'))].sort(), cls = [...new Set(act.map(x => x.cliente))].sort();
+  $('gn-mx-h').innerHTML = `<th>${esc(W.cli)}</th>` + pqs.map(p => `<th class="n">${esc(p)}</th>`).join('') + `<th class="n">${esc(W.tot)}</th>`;
+  const cnt = (c, p) => act.filter(x => (!c || x.cliente === c) && (!p || (x.paqueteria || '—') === p)).length;
+  $('gn-mx').innerHTML = cls.map(c => `<tr><td>${esc(c)}</td>${pqs.map(p => `<td class="n">${cnt(c,p) || ''}</td>`).join('')}<td class="n"><b>${cnt(c)}</b></td></tr>`).join('') + (cls.length > 1 ? `<tr><td><b>${esc(W.tot)}</b></td>${pqs.map(p => `<td class="n"><b>${cnt(null,p)}</b></td>`).join('')}<td class="n"><b>${act.length}</b></td></tr>` : '');
+  const q = $('gn-q'); q.placeholder = W.q; if (q.value !== GQ) q.value = GQ;
+  const ql = GQ.trim().toLowerCase(), F2 = ql ? R.filter(x => [x.orden, x.guia, x.referencia, x.skus].join(' ').toLowerCase().includes(ql)) : R;
+  $('gn-h').innerHTML = W.h.map((h, i) => `<th${[7,8].includes(i) ? ' class="n"' : ''}>${esc(h)}</th>`).join('');
+  const sc = ['ok','pe','cx'];
+  $('gn-b').innerHTML = F2.length ? F2.slice(0, GN).map(x => `<tr class="${x.st === 2 ? 'cx' : ''}"><td>${esc(x.orden)}</td><td>${esc(x.referencia)}</td><td>${esc(x.guia)}</td><td>${esc(x.paqueteria)}</td><td>${esc(x.cliente)}</td><td>${esc(x.canal)}</td><td>${esc(x.skus)}</td><td class="n">${esc(x.piezas)}</td><td class="n">${x.kg === '' ? '' : fmt(x.kg, 2)}</td><td><span class="st ${sc[x.st]}">${esc(W.st[x.st])}</span></td></tr>`).join('')
+    : `<tr><td colspan="10" style="text-align:center;color:var(--mute)">${esc(W.none)}</td></tr>`;
+  $('gn-more').innerHTML = F2.length > GN ? `<button type="button">${esc(W.more)} (${F2.length})</button>` : '';
+  if (F2.length > GN) $('gn-more').querySelector('button').onclick = () => { GN = 1e9; drawGen(); };
+}
+$('gn-q').addEventListener('input', e => { GQ = e.target.value; GN = 30; drawGen(); });
+$('gn-dl').addEventListener('click', () => {
+  const H = {es:['Fecha','Orden','Referencia','Guía','Paquetería','Cliente','Canal','SKU','Producto','Piezas','Tamaño','kg orden','Picking List','Horas a despacho','Estado'],en:['Date','Order','Reference','Tracking','Carrier','Client','Channel','SKU','Product','Pieces','Size','Order kg','Picking List','Hours to ship','Status'],zh:['日期','订单','参考号','运单号','快递','客户','渠道','SKU','产品','件数','尺寸','订单公斤','拣货单','发货用时(小时)','状态']}[L];
+  const st = {es:['Despachada','Por despachar','Cancelada'],en:['Shipped','To ship','Cancelled'],zh:['已发货','待发货','已取消']}[L];
+  const SK = {}; (DATA.skus || []).forEach(s => { SK[s.sku] = s; });
+  const out = [];
+  genRows(GD).forEach(x => {
+    const it = String(x.skus || '').split(/,\s*/).filter(Boolean).map(s => { const m = s.match(/^(.*?)×(\d+)$/); return m ? [m[1], m[2]] : [s, '']; });
+    (it.length ? it : [['', x.piezas]]).forEach(([s, q], i) => out.push([x.fecha, x.orden, x.referencia, x.guia, x.paqueteria, x.cliente, x.canal, s, (SK[s] || {}).producto || '', q, (SK[s] || {}).tamano || '', i ? '' : x.kg, x.pl, i ? '' : x.horas, st[x.st]]));
+  });
+  if (!out.length) { alert({es:'No hay órdenes ese día.',en:'No orders that day.',zh:'当天没有订单。'}[L]); return; }
+  csvDown(`general_${CLI === 'TODOS' ? '' : CLI + '_'}${GD}.csv`, H, out);
+});
+{ const _draw = draw; draw = function () { _draw(); drawGen(); }; }
 $('dia').addEventListener('change', e => { F = e.target.value; draw(); });
 $('cli').addEventListener('change', e => { CLI = e.target.value; draw(); });
 $('mes').addEventListener('change', e => { MES = e.target.value; draw(); });
