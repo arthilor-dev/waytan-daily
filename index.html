@@ -25,6 +25,9 @@ h1,h2{margin:0;line-height:1.08;font-weight:700}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8em!important;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 .pub #rib{grid-template-columns:repeat(3,1fr)}.pub #rib>div{border-top:0}.pub #rib>div+div{border-inline-start:1px solid rgba(255,255,255,.12)}
+.xtra .dw{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;align-items:end;margin-top:14px}.xtra .dw>div{text-align:center;font-size:13px;color:var(--mute)}.xtra .dw b{display:block;color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums;margin-bottom:4px}.xtra .dw i{display:block;background:#2f6fd6;border-radius:4px 4px 0 0;margin-bottom:6px}.xtra .dw .dwpk i{background:#c8102e}
+.xtra .tp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin:10px 0;font-size:13px}.xtra .tp .n{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}.xtra .tp b{color:var(--ink)}.xtra .tp .p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mute)}.xtra .tp .bt{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line)}.xtra .tp .bt i{display:block;height:100%;border-radius:3px;background:#2f6fd6}
+.xtra .cm{margin:14px 0}.xtra .cm .h{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-bottom:4px}.xtra .cm .h b{color:var(--ink)}.xtra .cm .s{display:flex;gap:2px;height:28px;border-radius:4px;overflow:hidden}.xtra .cm .s i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:600;min-width:2px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const h=c.closest('table').rows[0].cells[i],g=(document.body.className.match(/l-(\w+)/)||[])[1],e=h&&g&&h.querySelector('.'+g);c.dataset.l=h?(e||h).textContent.trim():''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -204,6 +207,21 @@ footer{color:var(--mute);font-size:13px;padding:0 0 32px}
       <h2><span class="es">Órdenes por canal</span><span class="en">Orders by channel</span><span class="zh">各渠道订单</span></h2>
       <p class="sub" id="can-sub"></p>
       <div id="canales"></div>
+    </section>
+    <section data-g="hist" class="card xtra">
+      <h2><span class="es">Canales mes a mes</span><span class="en">Channels month by month</span><span class="zh">各渠道每月占比</span></h2>
+      <p class="sub" id="cmx-sub"></p>
+      <div id="cmx"></div>
+    </section>
+    <section data-g="hist" class="card xtra">
+      <h2><span class="es">Órdenes por día de la semana</span><span class="en">Orders by weekday</span><span class="zh">星期订单分布</span></h2>
+      <p class="sub" id="dow-sub"></p>
+      <div id="dow"></div>
+    </section>
+    <section data-g="hist" class="card xtra">
+      <h2><span class="es">Productos que más salen</span><span class="en">Best-selling products</span><span class="zh">热销产品</span></h2>
+      <p class="sub" id="top-sub"></p>
+      <div id="top"></div>
     </section>
     <section data-g="hoy" class="card full gen">
       <h2><span class="es">Reporte general del día</span><span class="en">Daily general report</span><span class="zh">每日总报表</span></h2>
@@ -693,6 +711,34 @@ function draw() {
     const nCli = new Set(DATA.hist_mes.filter(r => r.cliente !== 'TODOS').map(r => r.cliente)).size;
     const R = {es:[['Órdenes despachadas','',tot],['Clientes atendidos','',CLI==='TODOS'?nCli:1],['Despachado en 24 h','%',p24]],en:[['Orders shipped','',tot],['Clients served','',CLI==='TODOS'?nCli:1],['Shipped within 24 h','%',p24]],zh:[['累计发货订单','单',tot],['服务客户','家',CLI==='TODOS'?nCli:1],['24小时发货率','%',p24]]}[L];
     $('rib').innerHTML = R.map(([k,u,v]) => `<div><div class="rv"><span class="cu">${fmt(v, u === '%' ? 1 : 0)}</span>${u === '%' ? '%' : u ? `<small>${esc(u)}</small>` : ''}</div><div class="rk">${esc(k)}</div></div>`).join(''); }
+  // canales por mes, día de la semana, productos top
+  { const P = o => o[L], ml = m => { const [y,mm] = m.split('-'); return L === 'zh' ? `${+mm}月` : new Date(Date.UTC(+y, +mm-1, 1)).toLocaleDateString(T[L].loc, {month:'long', timeZone:'UTC'}); };
+    const CH = {TEMU:['#1b2a4a','#fff'],TikTok:['#1cc0de','#10275c'],Shopify:['#c8961e','#14224a'],'Mercado Libre':['#b5341f','#fff'],AliExpress:['#3a7d44','#fff']}, cc = c => CH[c] || ['#7a8aa6','#14224a'];
+    const hc = (DATA.hist_canal || []).filter(x => x.cliente === CLI), ms = [...new Set(hc.map(x => x.mes))].sort(), tc = {};
+    hc.forEach(x => tc[x.canal] = (tc[x.canal] || 0) + +x.ordenes);
+    const cs = Object.keys(tc).sort((a,b) => tc[b] - tc[a]);
+    $('cmx-sub').textContent = P({es:'Qué parte de las órdenes despachadas viene de cada canal',en:'Share of shipped orders from each channel',zh:'已发货订单的渠道占比'});
+    $('cmx').innerHTML = ms.map(m => { const v = cs.map(c => [c, hc.filter(x => x.mes === m && x.canal === c).reduce((a,x) => a + +x.ordenes, 0)]).filter(x => x[1]), n = v.reduce((a,x) => a + x[1], 0);
+      return `<div class="cm"><div class="h"><b>${esc(ml(m))}</b><span>${fmt(n)} ${esc(t.ord)}</span></div><div class="s">${v.map(([c,k]) => `<i style="width:${100*k/n}%;background:${cc(c)[0]};color:${cc(c)[1]}" title="${esc(c)}: ${fmt(k)}">${k/n >= .09 ? fmt(100*k/n) + '%' : ''}</i>`).join('')}</div></div>`; }).join('')
+      + `<div class="legend">${cs.map(c => `<span><i class="sw" style="background:${cc(c)[0]}"></i>${esc(c)} · ${fmt(tc[c])}</span>`).join('')}</div>`;
+
+    const all = DATA.hist_dia.filter(x => x.cliente === 'TODOS'), hi = all.reduce((a,x) => x.fecha > a ? x.fecha : a, ''), lo = new Date(Date.parse(hi) - 29*864e5).toISOString().slice(0,10);
+    const inR = f => MES ? f.slice(0,7) === MES : f >= lo, wd = f => (new Date(f + 'T00:00:00Z').getUTCDay() + 6) % 7;
+    const nD = Array(7).fill(0), sD = Array(7).fill(0);
+    all.filter(x => inR(x.fecha)).forEach(x => nD[wd(x.fecha)]++);
+    DATA.hist_dia.filter(x => x.cliente === CLI && inR(x.fecha)).forEach(x => sD[wd(x.fecha)] += +x.ordenes);
+    const D7 = [0,1,2,3,4,5,6].filter(i => nD[i]).map(i => ({i, v:sD[i]/nD[i]})), mv = Math.max(...D7.map(x => x.v), 0), top = D7.find(x => x.v === mv);
+    const dn = i => new Date(Date.UTC(2026,5,1+i)).toLocaleDateString(T[L].loc, {weekday:'short', timeZone:'UTC'}), dl = i => new Date(Date.UTC(2026,5,1+i)).toLocaleDateString(T[L].loc, {weekday:'long', timeZone:'UTC'});
+    const rest = D7.filter(x => x !== top), rN = rest.reduce((a,x) => a + nD[x.i], 0), rAvg = rN ? rest.reduce((a,x) => a + sD[x.i], 0) / rN : 0, k = rAvg ? fmt(mv/rAvg,1) : '';
+    const per = MES ? ml(MES) : P({es:'últimos 30 días',en:'last 30 days',zh:'近30天'});
+    $('dow-sub').textContent = P({es:'Promedio por día trabajado',en:'Average per working day',zh:'每个工作日平均'}) + ' · ' + per + (k ? '. ' + P({es:`El ${dl(top.i)} salen ${k} veces las órdenes de los demás días`,en:`${dl(top.i)} ships ${k}× the other days`,zh:`${dl(top.i)}为其他日的${k}倍`}) : '');
+    $('dow').innerHTML = mv ? `<div class="dw">${D7.map(x => `<div class="${x === top ? 'dwpk' : ''}"><b>${fmt(x.v)}</b><i style="height:${Math.max(2, (innerWidth > 700 ? 300 : 150)*x.v/mv)}px"></i>${esc(dn(x.i))}</div>`).join('')}</div>` : '<p class="sub">—</p>';
+
+    const sk = DATA.skus.filter(x => (CLI === 'TODOS' || x.cliente === CLI) && (!MES || x.fecha.slice(0,7) === MES)), g = {};
+    sk.forEach(x => { (g[x.sku] = g[x.sku] || {s:x.sku, p:x.producto, v:0}).v += +x.piezas; });
+    const G = Object.values(g).sort((a,b) => b.v - a.v), gt = G.reduce((a,x) => a + x.v, 0), G10 = G.slice(0,10), fs = sk.map(x => x.fecha).sort();
+    $('top-sub').textContent = gt ? P({es:'Piezas surtidas',en:'Units picked',zh:'拣货件数'}) + ` · ${fd(fs[0])} – ${fd(fs[fs.length-1])}. ` + (G.length > 10 ? P({es:`10 de ${G.length} productos hacen el ${fmt(100*G10.reduce((a,x) => a + x.v, 0)/gt)}% de las piezas`,en:`10 of ${G.length} products make up ${fmt(100*G10.reduce((a,x) => a + x.v, 0)/gt)}% of units`,zh:`${G.length}个产品中前10个占${fmt(100*G10.reduce((a,x) => a + x.v, 0)/gt)}%`}) : '') : P({es:'Sin detalle por producto en ese periodo (hay desde el 16/12)',en:'No product detail for that period (starts Dec 16)',zh:'该时段无产品明细（自12月16日起）'});
+    $('top').innerHTML = G10.map(x => `<div class="tp"><div class="p" title="${esc(x.p)}"><b>${esc(x.s)}</b> ${esc(x.p)}</div><div class="n"><b>${fmt(x.v)}</b> ${esc(t.pz)}</div><div class="bt"><i style="width:${100*x.v/G10[0].v}%"></i></div></div>`).join(''); }
   // almacenaje
   $('alm').innerHTML = almD.slice().sort((a,b) => b.m3 - a.m3).map(x => { const q = DATA.almacen.find(y => y.fecha === prevF && y.cliente === x.cliente); const ch = q ? Math.round((x.m3 - q.m3)*100)/100 : null;
     return `<tr class="clk ${CLI !== 'TODOS' && x.cliente === CLI ? 'on' : ''}" data-c="${esc(x.cliente)}"><td>${esc(x.cliente)}</td><td class="n">${fmt(x.skus)}</td><td class="n">${fmt(x.ubicaciones)}</td><td class="n">${fmt(x.piezas)}</td><td class="n"><b>${fmt(x.m3,2)}</b></td><td class="n">${fmt(x.kg,0)}</td><td class="n">${ch == null ? '—' : (ch > 0 ? '+' : ch < 0 ? '−' : '±') + fmt(Math.abs(ch),2)}</td></tr>`; }).join('');
