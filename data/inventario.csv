@@ -274,7 +274,7 @@ fecha,sku,cliente,producto,disponible,salida_diaria_prom,dias_inventario,dias_ba
 2026-12-23,AJO0003-B13-0189,AJO0003,U-shaped maternity pillow,160,2.0,80.0,7
 2026-12-23,AJO0003-B13-0193,AJO0003,Fat-shedding shaking machine intelligent exercise machine,178,0.29,623.0,7
 2026-12-23,AJO0003-B13-0200,AJO0003,100W outdoor portable power bank,125,1.71,72.9,7
-2026-12-23,AJO0003-B13-0201,AJO0003,7540 sink with bracket - single faucet model,247,3.57,69.2,7
+2026-12-23,AJO0003-B13-0201,AJO0003,7540 sink with bracket - single faucet model,247,3.71,66.5,7
 2026-12-23,AJO0003-B13-0210,AJO0003,Professional crepe pancake maker with flat bottom pan,73,0.57,127.8,7
 2026-12-23,AJO0003-B13-0211,AJO0003,Manual meat grinder,112,9.0,12.4,7
 2026-12-23,AJO0003-B13-0216,AJO0003,Luxury display cabinet,288,2.43,118.6,7
@@ -298,12 +298,14 @@ fecha,sku,cliente,producto,disponible,salida_diaria_prom,dias_inventario,dias_ba
 2026-12-23,AJO0003-B48-0005,AJO0003,Clanging half-round entrance table,310,2.57,120.6,7
 2026-12-23,AJO0003-B51-0001,AJO0003,Aogong Four-Layer Bucket Rack,161,3.43,47.0,7
 2026-12-23,AJO0003-B51-0002,AJO0003,Aogong Three-Layer Bucket Rack,121,6.14,19.7,7
-2026-12-23,GUANJIAN-RFNQ38892,GUANJIAN,induction cooker,47,2.29,20.6,7
+2026-12-23,GUANJIAN-RFNQ38892,GUANJIAN,induction cooker,47,2.43,19.4,7
 2026-12-23,QIANXUN-DLLQ86487,QIANXUN,hand bag-black,20,1.0,20.0,7
 2026-12-23,QIANXUN-QCDW02366,QIANXUN,hand bag-white,63,1.43,44.1,7
 2026-12-23,WUBEN-WB-G5-JLS,WUBEN,G5-JLS,132,0.29,462.0,7
 2026-12-23,WUBEN-WB-G5-YELLOW,WUBEN,G5-Yellow,361,1.43,252.7,7
 2026-12-23,WUBEN-WB-L3-HS,WUBEN,L3-HS,101,1.71,58.9,7
+2026-12-23,WUBEN-WB-X1PRO-BS,WUBEN,X1Pro-BS,9,2.14,4.2,7
+2026-12-23,WUBEN-WB-X2PRO-HS-II,WUBEN,X2Pro+HS（Ⅱ）,2,0.57,3.5,7
 2026-12-23,WUBEN-WB-X4-BLACK,WUBEN,X4-black,185,3.14,58.9,7
 2026-12-23,WUBEN-WB-X4-GREY,WUBEN,X4-grey,333,0.86,388.5,7
 2026-12-23,WUBEN-WB-X4-WHITE,WUBEN,X4-white,126,4.14,30.4,7
