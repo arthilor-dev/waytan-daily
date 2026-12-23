@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Segunda prueba: estructura de order_product y filtros. Solo nombres de campos y conteos, nunca valores."""
+"""Tercera prueba: dónde vienen los SKUs de cada orden. Solo nombres de campos y conteos."""
 import os, json, urllib.request, datetime as dt
 URL = 'https://wt.wms.yunwms.com/default/svc-for-api/web-service'; TOK = os.environ['WMS_TOKEN'].strip()
 hoy = dt.datetime.utcnow() - dt.timedelta(hours=6)
@@ -11,22 +11,20 @@ def call(service, ps=1, **kw):
 def shape(v, d=0):
     if isinstance(v, dict): return '{' + ', '.join(f'{k}:{shape(x, d+1)}' for k, x in sorted(v.items())) + '}' if d < 3 else 'dict'
     if isinstance(v, list): return f'[{len(v)}x ' + (shape(v[0], d+1) if v else '') + ']'
-    return type(v).__name__
-j = call('getOrderList', ps=20, **R); d = j.get('data') or []
-print('order_product:', shape(d[0].get('order_product')) if d else '-')
-print('order_measure:', shape(d[0].get('order_measure')) if d else '-')
-from collections import Counter
-print('status 20 últimas:', dict(Counter(str(x.get('order_status')) for x in d)), 'intercept:', dict(Counter(str(x.get('intercept_status')) for x in d)))
-print('con tracking:', sum(1 for x in d if x.get('tracking_number')), 'con picking_code:', sum(1 for x in d if x.get('picking_code')), 'con ship_time:', sum(1 for x in d if str(x.get('ship_time', '')).strip('0-: ')))
-for st in ['4', '5', '8', '14']:
-    try: print(f'filtro order_status={st}:', call('getOrderList', order_status=st, **R).get('totalCount'))
-    except Exception as e: print(st, 'ERR', type(e).__name__)
-print('sin filtro:', j.get('totalCount'))
-for s in ['getProductInventory']:
-    jj = call(s, ps=5); dd = jj.get('data') or []
-    print(s, 'total', jj.get('totalCount'), 'hold>0:', sum(1 for x in dd if float(x.get('hold_inventory_cnt') or 0) > 0))
-print('== más nombres ==')
-for s in ['getProductLocationInventory', 'getProductInventoryDetail', 'getInventoryLocation', 'getLocationList', 'getProductBatch',
-          'getInventoryLog', 'getPickingList', 'getWaveList', 'getProductInventoryBatch', 'getBatchInventory', 'getInventoryList', 'getStockList']:
-    try: jj = call(s); print(f'{s:30s}', jj.get('ask'), str(jj.get('message'))[:40], jj.get('totalCount'), shape((jj.get('data') or [{}])[0]) if jj.get('ask') == 'Success' else '')
-    except Exception as e: print(s, 'ERR', type(e).__name__)
+    return type(v).__name__ + (f'({len(v)})' if isinstance(v, str) else '')
+j = call('getOrderList', ps=100, **R); d = j.get('data') or []
+op = [x.get('order_product') for x in d]
+print('ordenes', len(d), 'order_product no vacío:', sum(1 for v in op if v), 'tipos:', set(type(v).__name__ for v in op))
+ne = [v for v in op if v]
+if ne: print('forma:', shape(ne[0]))
+print('order_measure ejemplo forma:', shape(d[0].get('order_measure')) if d else '')
+oc = d[0]['order_code'] if d else ''
+for k in [dict(order_code=oc), dict(order_code_arr=[oc])]:
+    jj = call('getOrderList', **k); dd = jj.get('data') or []
+    print('por código', list(k)[0], jj.get('totalCount'), 'order_product:', shape(dd[0].get('order_product')) if dd else '-')
+for k, v in [('status', '8'), ('orderStatus', '8'), ('order_status_arr', ['8'])]:
+    print('filtro', k, call('getOrderList', **{k: v}, **R).get('totalCount'))
+for k in ['shipTimeFrom', 'updateTimeFrom']:
+    print('filtro', k, call('getOrderList', **{k: R['createTimeFrom'], k.replace('From', 'To'): R['createTimeTo']}).get('totalCount'))
+jj = call('getProductInventory', ps=200); dd = jj.get('data') or []
+print('inventario', jj.get('totalCount'), 'con hold>0:', sum(1 for x in dd if float(x.get('hold_inventory_cnt') or 0) > 0), 'suma hold:', sum(float(x.get('hold_inventory_cnt') or 0) for x in dd))
