@@ -351,6 +351,13 @@ footer{color:var(--mute);font-size:13px;padding:0 0 32px}
   </div>
 </main>
 <footer><div class="w" id="pie"></div></footer>
+<nav class="mtab" aria-label="Menú / Menu / 菜单">
+  <button type="button" data-m="hoy" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l9-8 9 8v8a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="es">Hoy</span><span class="en">Today</span><span class="zh">今日</span></button>
+  <button type="button" data-m="ord" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><span class="es">Órdenes</span><span class="en">Orders</span><span class="zh">订单</span></button>
+  <button type="button" data-m="hist" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 15l4-5 4 3 6-8M15 5h4v4"/></svg><span class="es">Avance</span><span class="en">Trends</span><span class="zh">趋势</span></button>
+  <button type="button" data-m="inv" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg><span class="es">Almacén</span><span class="en">Storage</span><span class="zh">仓储</span></button>
+  <button type="button" data-m="con" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v10H3zM7 7v10M12 7v10M17 7v10"/></svg><span class="es">Entradas</span><span class="en">Inbound</span><span class="zh">入库</span></button>
+</nav>
 <nav class="tabs" aria-label="Secciones">
   <button type="button" data-t="hoy" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l9-8 9 8v8a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="es">Hoy</span><span class="en">Today</span><span class="zh">今日</span></button>
   <button type="button" data-t="inv" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg><span class="es">Inventario</span><span class="en">Stock</span><span class="zh">库存</span></button>
@@ -488,6 +495,57 @@ footer{font-size:12px}
 .pub tbody tr.on td{background:#fff4f5}
 .pub.mm .exec{display:none}.pub .clk{cursor:pointer}.pub .clk:hover td{background:#f3f7ff}
 .pub footer{color:#8a94ab}
+</style>
+<style id="movil">
+/* Versión pública en celular: una sección a la vez con menú abajo. En computadora no cambia nada. */
+.mtab{display:none}
+@media(max-width:700px){
+  .pub{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important;-webkit-text-size-adjust:100%}
+  .pub .w{padding-inline:14px}
+  .pub .mtab{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset:auto 0 0 0;z-index:30;background:#fff;border-top:1px solid #dfe4ee;box-shadow:0 -4px 16px rgba(15,35,87,.1);padding-bottom:env(safe-area-inset-bottom)}
+  .mtab button{background:none;border:0;border-top:3px solid transparent;color:#5d6985;font:inherit;font-size:12px;min-height:60px;padding:0 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .mtab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .mtab button[aria-pressed=true]{color:#c8102e;border-top-color:#c8102e;font-weight:700}
+  .mtab button:focus-visible{outline:2px solid #2f6fd6;outline-offset:-4px}
+  .pub .vtab,.pub .cnt i{display:none}
+  .pub .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;border:0;padding-bottom:4px}
+  .pub .brand{font-size:14px;min-width:0}.pub .logo{height:40px;width:auto}
+  .pub .ctl{display:contents}
+  .pub .seg{flex:none;align-self:center}.pub .seg button{flex:none;min-width:42px;min-height:40px;padding:0 8px;font-size:13px}
+  .pub .ctl label{grid-column:1/-1}.pub .ctl label select{min-height:44px;font-size:16px}
+  .pub .cnt{font-size:18px;padding:6px 0 2px}
+  .pub .chips{gap:6px;padding:8px 0 4px}
+  .chips .cr{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-14px;padding-inline:14px}.chips .cr::-webkit-scrollbar{display:none}
+  .chips .cl{min-width:34px;flex:none}.chips button{flex:none;min-height:40px;font-size:14px}
+  .pub .hero{padding:12px 0 16px;gap:12px}.pub .hero h1{font-size:23px}.pub .rib{margin:10px 0 14px}
+  .pub:not([data-m=hoy]) .hero,.pub:not([data-m=hoy]) .cnt,.pub:not([data-m=hist]) .rib{display:none!important}
+  .pub[data-m=ord] .ctl label,.pub[data-m=hist] .ctl label,.pub[data-m=con] .ctl label{display:none}
+  .pub[data-m=con] .cr:nth-child(2),.pub[data-m=ord] .cr:nth-child(2){display:none}
+  .pub[data-m=hoy] main section:not([data-g=hoy]),.pub[data-m=hoy] .gen,.pub[data-m=hoy] .exec,
+  .pub[data-m=ord] main section:not(.gen),.pub[data-m=inv] main section:not([data-g=inv]),
+  .pub[data-m=hist] main section:not([data-g=hist]):not(.exec){display:none!important}
+  .pub .card{padding:16px 14px}.pub .card h2{font-size:17px}
+  .exp button,.gen .gn-days button,.gen .gn-more button{min-height:44px;font-size:14px}
+  .gen .gn-days{margin-inline:-14px;padding-inline:14px;scrollbar-width:none}
+  .gen .gn-k{grid-template-columns:repeat(3,1fr);gap:8px}.gen .gn-k>div{padding:8px 10px}.gen .gn-k .v{font-size:20px}
+  .gen .gn-bar input,.gen .gn-bar button,.con .gn-bar button{width:100%;min-height:46px;font-size:16px}
+  .pub[data-m=inv] .cr:nth-child(2){display:none}
+  .con table{display:block}.con thead{display:none}.con tbody{display:block}
+  .con tbody tr:has(td[data-l]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 10px;padding:12px 0;border-bottom:1px solid #e3e7ef}
+  .con tbody td[data-l]{border:0;padding:0!important;text-align:start;white-space:normal!important;overflow-wrap:anywhere;font-size:14px!important}
+  .con tbody td[data-l]::before{content:attr(data-l);display:block;font-size:11px;font-weight:400;color:#6b7690}.con tbody td[data-l]:empty{display:none}
+  .con tbody td[data-l]:nth-child(1){grid-column:span 3;font-weight:700;font-size:15px!important}.con tbody td[data-l]:nth-child(2){text-align:end;align-self:center;font-size:12px!important;color:#5d6985}
+  .con tbody td[data-l]:nth-child(-n+2)::before{display:none}.con #cn-cb td:nth-child(9):not(:empty){grid-column:1/-1}
+  .con .cn-d,.con .cn-d td{display:block}.con .cn-d td{padding:8px 0;font-size:13px}.con h2{margin-bottom:8px}
+  .gen .gn-t{display:block}.gen .gn-t thead{display:none}.gen .gn-t tbody{display:block}
+  .gen .gn-t tr:has(td:nth-child(2)){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:12px 0;border-bottom:1px solid #e3e7ef}
+  .gen .gn-t tr:has(td:nth-child(2)) td{border:0;padding:0;white-space:normal;overflow-wrap:anywhere;font-size:13px;color:#5d6985;text-align:start}
+  .gen .gn-t td:nth-child(1){order:1;font-size:15px!important;font-weight:700;color:#14224a!important}.gen .gn-t td:nth-child(10){order:2;text-align:end!important}
+  .gen .gn-t td:nth-child(3){order:3;font-size:14px!important;color:#14224a!important}.gen .gn-t td:nth-child(4){order:4;text-align:end!important}
+  .gen .gn-t td:nth-child(7){order:5}.gen .gn-t td:nth-child(9){order:6;text-align:end!important}.gen .gn-t td:nth-child(9):not(:empty)::after{content:" kg"}
+  .gen .gn-t td:nth-child(2){order:7;font-size:12px!important}.gen .gn-t td:nth-child(6){order:8;text-align:end!important;font-size:12px!important}
+  .gen .gn-t td:nth-child(5),.gen .gn-t td:nth-child(8){display:none}
+}
 </style>
 <script>
 {
@@ -856,7 +914,8 @@ function draw() {
 }
 document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => { TAB = b.dataset.t; document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); document.body.classList.remove('t-hoy','t-inv','t-det','t-hist'); document.body.classList.add('t-' + TAB); window.scrollTo(0, 0); }));
 document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => { L = b.dataset.l; try { localStorage.setItem('kpi-surtido-lang', L); } catch(e) {} draw(); }));
-let GD = '', GN = 30, GQ = '';
+const G0 = matchMedia('(max-width:700px)').matches ? 15 : 30;
+let GD = '', GN = G0, GQ = '';
 function genRows(day) {
   const OM = {}; (DATA.ordenes || []).forEach(x => { OM[x.orden] = x; });
   const DS = (DATA.despachos || []).filter(x => x.fecha === day), vis = new Set((DATA.despachos || []).map(x => x.orden));
@@ -876,7 +935,7 @@ function drawGen() {
   if (!all.includes(GD)) GD = all[0] || '';
   const fl = f => new Date(f + 'T12:00:00Z').toLocaleDateString(loc, {weekday:'short', day:'numeric', month:'short', timeZone:'UTC'});
   $('gn-days').innerHTML = all.map(f => `<button type="button" data-f="${f}" class="${f === GD ? 'on' : ''}">${esc(fl(f))}</button>`).join('');
-  $('gn-days').querySelectorAll('button').forEach(b => b.onclick = () => { GD = b.dataset.f; GN = 30; drawGen(); });
+  $('gn-days').querySelectorAll('button').forEach(b => b.onclick = () => { GD = b.dataset.f; GN = G0; drawGen(); });
   const R = genRows(GD), fmt = (v, d=0) => (+v || 0).toLocaleString(loc, {maximumFractionDigits:d});
   const n = s => R.filter(x => x.st === s).length;
   $('gn-k').innerHTML = [[W.k[0], fmt(R.length), ''], [W.k[1], fmt(R.reduce((a,x) => a + (+x.piezas || 0), 0)), ''], [W.k[2], fmt(R.reduce((a,x) => a + (+x.kg || 0), 0), 1), ''], [W.k[3], fmt(n(0)), 'ok'], [W.k[4], fmt(n(1)), 'pe'], [W.k[5], fmt(n(2)), 'cx']]
@@ -894,7 +953,7 @@ function drawGen() {
   $('gn-more').innerHTML = F2.length > GN ? `<button type="button">${esc(W.more)} (${F2.length})</button>` : '';
   if (F2.length > GN) $('gn-more').querySelector('button').onclick = () => { GN = 1e9; drawGen(); };
 }
-$('gn-q').addEventListener('input', e => { GQ = e.target.value; GN = 30; drawGen(); });
+$('gn-q').addEventListener('input', e => { GQ = e.target.value; GN = G0; drawGen(); });
 $('gn-dl').addEventListener('click', () => {
   const H = {es:['Fecha','Orden','Referencia','Guía','Paquetería','Cliente','Canal','SKU','Producto','Piezas','Tamaño','kg orden','Picking List','Horas a despacho','Estado'],en:['Date','Order','Reference','Tracking','Carrier','Client','Channel','SKU','Product','Pieces','Size','Order kg','Picking List','Hours to ship','Status'],zh:['日期','订单','参考号','运单号','快递','客户','渠道','SKU','产品','件数','尺寸','订单公斤','拣货单','发货用时(小时)','状态']}[L];
   const st = {es:['Despachada','Por despachar','Cancelada'],en:['Shipped','To ship','Cancelled'],zh:['已发货','待发货','已取消']}[L];
@@ -911,6 +970,11 @@ $('gn-dl').addEventListener('click', () => {
 { const _draw = draw; draw = function () { _draw(); drawGen(); }; }
 let VIEW = 'env', CNX = '';
 document.querySelectorAll('#vtab button').forEach(b => b.onclick = () => { VIEW = b.dataset.v; document.querySelectorAll('#vtab button').forEach(x => x.classList.toggle('on', x === b)); document.body.classList.toggle('v-con', VIEW === 'con'); window.scrollTo({top:0}); });
+document.body.dataset.m = 'hoy';
+document.querySelectorAll('.mtab button').forEach(b => b.onclick = () => {
+  document.body.dataset.m = b.dataset.m; document.querySelectorAll('.mtab button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  document.querySelector(`#vtab button[data-v=${b.dataset.m === 'con' ? 'con' : 'env'}]`).click();
+});
 function drawCon() {
   if (!$('cn-k')) return;
   const loc = T[L].loc, W = {es:{k:['En camino','Cajas en camino','Piezas en camino','Toneladas en camino','Recibidos','Piezas recibidas','Acomodo (mediana)','Piezas faltantes'], h:'h', d:'días',
@@ -945,6 +1009,7 @@ function drawCon() {
       const row = `<tr class="cn-x" data-e="${esc(x.entrada)}"><td>${esc(x.entrada)}</td><td>${esc(x.cliente)}</td><td class="n">${fmt(x.cajas)}</td><td class="n">${fmt(x.skus)}</td><td class="n">${fmt(x.esperado)}</td><td class="n">${fmt(x.recibido)}</td><td class="n${df ? ' bad' : ''}">${df ? (df > 0 ? '+' : '') + fmt(df) : '✓'}</td><td class="n">${fmt(x.kg)}</td><td>${esc(fd(x.llegada))}</td><td class="n">${x.h_acomodo === '' || x.h_acomodo == null ? '' : fmt(x.h_acomodo, 1)}</td></tr>`;
       const det = CNX === x.entrada ? `<tr class="cn-d"><td colspan="10">${SK.filter(s => s.entrada === x.entrada).map(s => `${esc(s.sku)} · ${fmt(s.recibido)}/${fmt(s.esperado)}${s.recibido !== s.esperado ? ' <b class="bad">≠</b>' : ''}`).join(' &nbsp;|&nbsp; ')}</td></tr>` : '';
       return row + det; }).join('') : `<tr><td colspan="10" style="text-align:center;color:var(--mute)">${esc(W.nr)}</td></tr>`;
+  [['cn-ch','cn-cb'],['cn-rh','cn-rb']].forEach(([h, b]) => { const H = [...$(h).children].map(x => x.textContent); $(b).querySelectorAll('tr').forEach(r => { if (r.children.length > 1) [...r.children].forEach((c, i) => { c.dataset.l = H[i] || ''; }); }); });   // etiquetas para el celular
   $('cn-rb').querySelectorAll('tr.cn-x').forEach(r => r.onclick = () => { CNX = CNX === r.dataset.e ? '' : r.dataset.e; drawCon(); });
 }
 $('cn-dl').addEventListener('click', () => {
