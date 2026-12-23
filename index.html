@@ -902,7 +902,8 @@ $('gn-dl').addEventListener('click', () => {
   const out = [];
   genRows(GD).forEach(x => {
     const it = String(x.skus || '').split(/,\s*/).filter(Boolean).map(s => { const m = s.match(/^(.*?)×(\d+)$/); return m ? [m[1], m[2]] : [s, '']; });
-    (it.length ? it : [['', x.piezas]]).forEach(([s, q], i) => out.push([x.fecha, x.orden, x.referencia, x.guia, x.paqueteria, x.cliente, x.canal, s, (SK[s] || {}).producto || '', q, (SK[s] || {}).tamano || '', i ? '' : x.kg, x.pl, i ? '' : x.horas, st[x.st]]));
+    const pz = it.reduce((a, [, q]) => a + (+q || 0), 0), uq = a => [...new Set(a.filter(Boolean))].join(' + ');   // un renglón por orden
+    out.push([x.fecha, x.orden, x.referencia, x.guia, x.paqueteria, x.cliente, x.canal, x.skus, uq(it.map(([s]) => (SK[s] || {}).producto)), pz || x.piezas, uq(it.map(([s]) => (SK[s] || {}).tamano)), x.kg, x.pl, x.horas, st[x.st]]);
   });
   if (!out.length) { alert({es:'No hay órdenes ese día.',en:'No orders that day.',zh:'当天没有订单。'}[L]); return; }
   csvDown(`general_${CLI === 'TODOS' ? '' : CLI + '_'}${GD}.csv`, H, out);
