@@ -11,4 +11,4 @@ jobs:
       - name: Probar API
         env:
           WMS_TOKEN: ${{ secrets.WMS_TOKEN }}
-        run: python3 tools/wms_probe.py
+        run: python3 tools/wms_probe.py && python3 tools/wms_probe2.py
