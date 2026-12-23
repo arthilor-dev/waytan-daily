@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>万泰云仓 · Pedidos</title>
+<meta name="theme-color" content="#0f2357">
+<meta name="apple-mobile-web-app-title" content="Pedidos">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f9;color:#14224a;font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;font-size:16px;line-height:1.4;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid #5b93ea;outline-offset:2px}
+.w{max-width:640px;margin:0 auto;padding-inline:16px}
+header{background:#0f2357;color:#fff;border-bottom:3px solid #c8102e;padding:calc(10px + env(safe-area-inset-top)) 0 22px}
+.top{display:flex;align-items:center;gap:10px}
+.top img{height:40px;background:#fff;border-radius:6px;padding:2px}
+.top p{margin:0;flex:1;min-width:0;font-weight:700}.top small{display:block;font-weight:400;font-size:12px;color:#c9d5f0}
+.lang{display:flex;border:1px solid rgba(255,255,255,.35)}
+.lang button{background:none;border:0;color:#dbe4f7;min-width:42px;min-height:40px;font-size:13px}
+.lang button.on{background:#fff;color:#0f2357;font-weight:700}
+.per{display:grid;grid-template-columns:repeat(3,1fr);background:rgba(255,255,255,.1);border-radius:10px;padding:4px;margin:16px 0 12px}
+.per button{background:none;border:0;border-radius:7px;min-height:44px;color:#dbe4f7}
+.per button.on{background:#fff;color:#0f2357;font-weight:700}
+.nav{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;text-align:center}
+.nav button{height:48px;border:1px solid rgba(255,255,255,.3);border-radius:50%;background:none;color:#fff;font-size:22px;line-height:1}
+.nav button:disabled{opacity:.25;cursor:default}
+.nav div{font-size:17px}
+.num{text-align:center;font-size:clamp(88px,30vw,140px);font-weight:800;line-height:1;margin:14px 0 2px;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.lab{text-align:center;color:#c9d5f0;margin:0}
+.st{display:flex;justify-content:center;gap:22px;margin-top:14px;flex-wrap:wrap}.st b{font-size:19px;font-variant-numeric:tabular-nums}
+main{padding:16px 0 calc(28px + env(safe-area-inset-bottom))}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 14px;padding:2px 16px}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:42px;padding:0 16px;border:1px solid #cfd6e4;border-radius:99px;background:#fff;font-size:14px}
+.chips button.on{background:#0f2357;border-color:#0f2357;color:#fff;font-weight:700}
+section{background:#fff;border:1px solid #e3e7ef;border-radius:10px;padding:16px;margin-bottom:12px}
+h2{font-size:16px;margin:0 0 12px;padding-left:10px;border-left:3px solid #c8102e}
+.bars{display:flex;align-items:flex-end;gap:4px;height:190px}
+.bars button{flex:1;min-width:0;height:100%;border:0;background:none;padding:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:12px;font-variant-numeric:tabular-nums}
+.bars i{display:block;width:100%;max-width:52px;background:#a9bddf;border-radius:3px 3px 0 0;margin:3px 0 6px}
+.bars .on i{background:#c8102e}.bars .on{font-weight:700}.bars span{color:#5d6985;font-size:11px;white-space:nowrap}
+.r{display:grid;grid-template-columns:7.2em 1fr 3.6em;gap:10px;align-items:center;padding:7px 0;font-size:15px}
+.r u{display:block;height:12px;background:#eef1f6;border-radius:3px;text-decoration:none;overflow:hidden}.r u i{display:block;height:100%;background:#2f6fd6}
+.r b{text-align:end;font-variant-numeric:tabular-nums}
+.all{display:block;text-align:center;padding:14px;color:#1f55b0}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <div class="top"><img src="logo-pedidos.png" alt="万泰云仓"><p><span id="tt"></span><small id="up"></small></p><div class="lang" id="lang"><button data-l="es">ES</button><button data-l="en">EN</button><button data-l="zh">中文</button></div></div>
+  <div class="per" id="per"><button data-p="d"></button><button data-p="s"></button><button data-p="m"></button></div>
+  <div class="nav"><button id="ant">‹</button><div id="cu"></div><button id="sig">›</button></div>
+  <div class="num" id="num">–</div><p class="lab" id="lab"></p>
+  <div class="st" id="st"></div>
+</div></header>
+<main class="w">
+  <div class="chips" id="chips"></div>
+  <section><h2 id="h1"></h2><div class="bars" id="bars"></div></section>
+  <section><h2 id="h2"></h2><div id="cli"></div></section>
+  <section><h2 id="h3"></h2><div id="paq"></div></section>
+  <a class="all" href="./" id="all"></a>
+</main>
+<script>
+const T = {
+ es:{t:'Pedidos', up:'Datos al', p:['Día','Semana','Mes'], lab:'pedidos', e:'Enviados', f:'Por enviar', a:['Día anterior','Semana anterior','Mes anterior'], all:'Todos', h:['Últimos días','Últimas semanas','Por mes'], c:'Por cliente', q:'Por paquetería', full:'Ver tablero completo', err:'No se pudieron cargar los datos. Revisa tu conexión y recarga.', ant:'Anterior', sig:'Siguiente', loc:'es-MX'},
+ en:{t:'Orders', up:'Data as of', p:['Day','Week','Month'], lab:'orders', e:'Shipped', f:'To ship', a:['Previous day','Previous week','Previous month'], all:'All', h:['Recent days','Recent weeks','By month'], c:'By client', q:'By carrier', full:'Open full dashboard', err:'Could not load the data. Check your connection and reload.', ant:'Previous', sig:'Next', loc:'en-US'},
+ zh:{t:'订单数量', up:'数据更新至', p:['日','周','月'], lab:'单', e:'已发货', f:'待发货', a:['前一日','上一周','上个月'], all:'全部客户', h:['最近几天','最近几周','每月'], c:'按客户', q:'按快递', full:'查看完整看板', err:'数据加载失败，请检查网络后刷新。', ant:'上一个', sig:'下一个', loc:'zh-CN'}};
+const $ = i => document.getElementById(i), esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let L = 'zh', P = 'd', C = '', K = '', R = [];
+try { L = localStorage.getItem('kpi-surtido-lang') || 'zh'; } catch (e) {} if (!T[L]) L = 'zh';
+function csv(t) { const o = []; let r = [], v = '', q = false; t = t.replace(/^\ufeff/, '');
+  for (let i = 0; i < t.length; i++) { const c = t[i]; if (q) { if (c === '"') { if (t[i+1] === '"') { v += c; i++; } else q = false; } else v += c; } else if (c === '"') q = true; else if (c === ',') { r.push(v); v = ''; } else if (c === '\n') { r.push(v.replace(/\r$/, '')); o.push(r); r = []; v = ''; } else v += c; }
+  if (v || r.length) { r.push(v); o.push(r); } const h = o.shift(); return o.filter(x => x.length === h.length).map(x => Object.fromEntries(h.map((k, i) => [k, x[i]]))); }
+const D = s => new Date(s + 'T12:00:00Z'), iso = d => d.toISOString().slice(0, 10);
+const lun = f => { const d = D(f); d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7); return iso(d); };
+const key = f => P === 'd' ? f : P === 's' ? lun(f) : f.slice(0, 7);
+const fd = (f, o) => D(f).toLocaleDateString(T[L].loc, {timeZone:'UTC', ...o});
+function nom(k, corto) {
+  if (P === 'm') return fd(k + '-15', corto ? {month:'short'} : {month:'long', year:'numeric'});
+  if (P === 'd') return corto ? fd(k, {day:'numeric', month:'numeric'}) : fd(k, {weekday:'long', day:'numeric', month:'long'});
+  if (corto) return fd(k, {day:'numeric', month:'numeric'});
+  const b = D(k); b.setUTCDate(b.getUTCDate() + 6); return fd(k, {day:'numeric', month:'short'}) + ' – ' + fd(iso(b), {day:'numeric', month:'short'}); }
+function lista(id, X, campo) { const m = {}; X.forEach(x => { const k = x[campo] || '—'; m[k] = (m[k] || 0) + 1; }); const e = Object.entries(m).sort((a, b) => b[1] - a[1]), mx = e.length ? e[0][1] : 1;
+  $(id).innerHTML = e.map(([k, v]) => `<div class="r"><span>${esc(k)}</span><u><i style="width:${100 * v / mx}%"></i></u><b>${v.toLocaleString(T[L].loc)}</b></div>`).join('') || '0'; }
+function pinta() {
+  const t = T[L], n = v => v.toLocaleString(t.loc), pi = 'dsm'.indexOf(P); document.documentElement.lang = L;
+  $('tt').textContent = t.t; $('lab').textContent = t.lab; $('all').textContent = t.full; $('h2').textContent = t.c; $('h3').textContent = t.q; $('h1').textContent = t.h[pi];
+  $('ant').setAttribute('aria-label', t.ant); $('sig').setAttribute('aria-label', t.sig);
+  document.querySelectorAll('#lang button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
+  document.querySelectorAll('#per button').forEach((b, i) => { b.textContent = t.p[i]; b.classList.toggle('on', b.dataset.p === P); });
+  if (!R.length) return;
+  const KS = [...new Set(R.map(x => key(x.fecha)))].sort(); if (!KS.includes(K)) K = KS[KS.length - 1];
+  const i = KS.indexOf(K), de = k => R.filter(x => key(x.fecha) === k && (!C || x.cliente === C)), X = de(K), env = X.filter(x => x.e).length;
+  $('up').textContent = t.up + ' ' + fd(R.reduce((a, x) => x.fecha > a ? x.fecha : a, ''), {day:'numeric', month:'short', year:'numeric'});
+  $('cu').textContent = nom(K); $('num').textContent = n(X.length); $('ant').disabled = i === 0; $('sig').disabled = i === KS.length - 1;
+  $('ant').onclick = () => { K = KS[i - 1]; pinta(); }; $('sig').onclick = () => { K = KS[i + 1]; pinta(); };
+  $('st').innerHTML = [[t.e, env], [t.f, X.length - env]].concat(i ? [[t.a[pi], de(KS[i - 1]).length]] : []).map(([a, b]) => `<span>${esc(a)} <b>${n(b)}</b></span>`).join('');
+  const cs = {}; R.forEach(x => { cs[x.cliente] = (cs[x.cliente] || 0) + 1; });
+  $('chips').innerHTML = [''].concat(Object.keys(cs).sort((a, b) => cs[b] - cs[a])).map(c => `<button data-c="${esc(c)}" class="${c === C ? 'on' : ''}">${esc(c || t.all)}</button>`).join('');
+  const N = P === 'd' ? 8 : 8, fin = Math.min(KS.length, Math.max(i + 1, N)), V = KS.slice(Math.max(0, fin - N), fin).map(k => [k, de(k).length]), mx = Math.max(1, ...V.map(v => v[1]));
+  $('bars').innerHTML = V.map(([k, v]) => `<button data-k="${k}" class="${k === K ? 'on' : ''}">${n(v)}<i style="height:${Math.round(140 * v / mx)}px"></i><span>${esc(nom(k, 1))}</span></button>`).join('');
+  lista('cli', X, 'cliente'); lista('paq', X, 'paqueteria'); }
+document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.l) { L = d.l; try { localStorage.setItem('kpi-surtido-lang', L); } catch (x) {} pinta(); }
+  else if (d.p) { const u = R.filter(x => key(x.fecha) === K).map(x => x.fecha).sort().pop(); P = d.p; K = u ? key(u) : ''; pinta(); }
+  else if (d.c !== undefined) { const s = $('chips').scrollLeft; C = d.c; pinta(); $('chips').scrollLeft = s; }
+  else if (d.k) { K = d.k; pinta(); } });
+async function carga() {
+  try { const g = async f => { const r = await fetch(`data/${f}.csv?t=${Date.now()}`, {cache:'no-store'}); if (!r.ok) throw 0; return csv(await r.text()); };
+    const [des, ord, can] = await Promise.all(['despachos', 'ordenes', 'canceladas'].map(g)), v = new Set(des.map(x => x.orden)), c = new Set(can.map(x => x.orden));
+    R = des.map(x => ({...x, e:1})).concat(ord.filter(x => !v.has(x.orden) && !c.has(x.orden))); pinta();
+  } catch (e) { if (!R.length) { $('num').textContent = '–'; $('st').textContent = T[L].err; } } }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) carga(); });
+pinta(); carga();
+</script>
+</body>
+</html>
