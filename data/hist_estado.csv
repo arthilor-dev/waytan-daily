@@ -188,7 +188,7 @@ mes,cliente,estado,ordenes
 2026-12,GUANJIAN,Nuevo León,1
 2026-12,GUANJIAN,Oaxaca,2
 2026-12,GUANJIAN,Puebla,5
-2026-12,GUANJIAN,Querétaro,2
+2026-12,GUANJIAN,Querétaro,3
 2026-12,GUANJIAN,Quintana Roo,1
 2026-12,GUANJIAN,Sonora,1
 2026-12,GUANJIAN,Veracruz,9
@@ -242,7 +242,7 @@ mes,cliente,estado,ordenes
 2026-12,TODOS,Nuevo León,195
 2026-12,TODOS,Oaxaca,61
 2026-12,TODOS,Puebla,119
-2026-12,TODOS,Querétaro,80
+2026-12,TODOS,Querétaro,81
 2026-12,TODOS,Quintana Roo,79
 2026-12,TODOS,San Luis Potosí,48
 2026-12,TODOS,Sinaloa,89
