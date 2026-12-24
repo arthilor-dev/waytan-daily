@@ -63,11 +63,11 @@ h2{font-size:16px;margin:0 0 12px;padding-left:10px;border-left:3px solid #c8102
 </main>
 <script>
 const T = {
- es:{t:'Pedidos', up:'Datos al', p:['Día','Semana','Mes'], lab:'pedidos', e:'Enviados', f:'Por enviar', a:['Día anterior','Semana anterior','Mes anterior'], all:'Todos', h:['Últimos días','Últimas semanas','Por mes'], c:'Por cliente', q:'Por paquetería', full:'Ver tablero completo', err:'No se pudieron cargar los datos. Revisa tu conexión y recarga.', ant:'Anterior', sig:'Siguiente', loc:'es-MX'},
- en:{t:'Orders', up:'Data as of', p:['Day','Week','Month'], lab:'orders', e:'Shipped', f:'To ship', a:['Previous day','Previous week','Previous month'], all:'All', h:['Recent days','Recent weeks','By month'], c:'By client', q:'By carrier', full:'Open full dashboard', err:'Could not load the data. Check your connection and reload.', ant:'Previous', sig:'Next', loc:'en-US'},
- zh:{t:'订单数量', up:'数据更新至', p:['日','周','月'], lab:'单', e:'已发货', f:'待发货', a:['前一日','上一周','上个月'], all:'全部客户', h:['最近几天','最近几周','每月'], c:'按客户', q:'按快递', full:'查看完整看板', err:'数据加载失败，请检查网络后刷新。', ant:'上一个', sig:'下一个', loc:'zh-CN'}};
+ es:{t:'Pedidos', up:'Datos al', p:['Día','Semana','Mes'], lab:'pedidos', e:'Enviados', f:'Por enviar ahora', f0:'Sin enviar', rv:'revisado', a:['Día anterior','Semana anterior','Mes anterior'], all:'Todos', h:['Últimos días','Últimas semanas','Por mes'], c:'Por cliente', q:'Por paquetería', full:'Ver tablero completo', err:'No se pudieron cargar los datos. Revisa tu conexión y recarga.', ant:'Anterior', sig:'Siguiente', loc:'es-MX'},
+ en:{t:'Orders', up:'Data as of', p:['Day','Week','Month'], lab:'orders', e:'Shipped', f:'To ship now', f0:'Not shipped', rv:'checked', a:['Previous day','Previous week','Previous month'], all:'All', h:['Recent days','Recent weeks','By month'], c:'By client', q:'By carrier', full:'Open full dashboard', err:'Could not load the data. Check your connection and reload.', ant:'Previous', sig:'Next', loc:'en-US'},
+ zh:{t:'订单数量', up:'数据更新至', p:['日','周','月'], lab:'单', e:'已发货', f:'当前待发货', f0:'未发货', rv:'核对时间', a:['前一日','上一周','上个月'], all:'全部客户', h:['最近几天','最近几周','每月'], c:'按客户', q:'按快递', full:'查看完整看板', err:'数据加载失败，请检查网络后刷新。', ant:'上一个', sig:'下一个', loc:'zh-CN'}};
 const $ = i => document.getElementById(i), esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let L = 'zh', P = 'd', C = '', K = '', R = [];
+let L = 'zh', P = 'd', C = '', K = '', R = [], REV = [];
 try { L = localStorage.getItem('kpi-surtido-lang') || 'zh'; } catch (e) {} if (!T[L]) L = 'zh';
 function csv(t) { const o = []; let r = [], v = '', q = false; t = t.replace(/^\ufeff/, '');
   for (let i = 0; i < t.length; i++) { const c = t[i]; if (q) { if (c === '"') { if (t[i+1] === '"') { v += c; i++; } else q = false; } else v += c; } else if (c === '"') q = true; else if (c === ',') { r.push(v); v = ''; } else if (c === '\n') { r.push(v.replace(/\r$/, '')); o.push(r); r = []; v = ''; } else v += c; }
@@ -92,10 +92,11 @@ function pinta() {
   if (!R.length) return;
   const KS = [...new Set(R.map(x => key(x.fecha)))].sort(); if (!KS.includes(K)) K = KS[KS.length - 1];
   const i = KS.indexOf(K), de = k => R.filter(x => key(x.fecha) === k && (!C || x.cliente === C)), X = de(K), env = X.filter(x => x.e).length;
-  $('up').textContent = t.up + ' ' + fd(R.reduce((a, x) => x.fecha > a ? x.fecha : a, ''), {day:'numeric', month:'short', year:'numeric'});
+  $('up').textContent = t.up + ' ' + fd(R.reduce((a, x) => x.fecha > a ? x.fecha : a, ''), {day:'numeric', month:'short'}) + (REV.length ? ' · ' + t.rv + ' ' + fd(REV[0].revisado.slice(0, 10), {day:'numeric', month:'numeric'}) + ' ' + REV[0].revisado.slice(11) : '');
   $('cu').textContent = nom(K); $('num').textContent = n(X.length); $('ant').disabled = i === 0; $('sig').disabled = i === KS.length - 1;
   $('ant').onclick = () => { K = KS[i - 1]; pinta(); }; $('sig').onclick = () => { K = KS[i + 1]; pinta(); };
-  $('st').innerHTML = [[t.e, env], [t.f, X.length - env]].concat(i ? [[t.a[pi], de(KS[i - 1]).length]] : []).map(([a, b]) => `<span>${esc(a)} <b>${n(b)}</b></span>`).join('');
+  const ult = i === KS.length - 1 && REV.length, pen = ult ? +(REV.find(x => x.cliente === (C || 'TODOS')) || {por_enviar:0}).por_enviar : X.length - env;
+  $('st').innerHTML = [[t.e, env], [ult ? t.f : t.f0, pen]].concat(i ? [[t.a[pi], de(KS[i - 1]).length]] : []).map(([a, b]) => `<span>${esc(a)} <b>${n(b)}</b></span>`).join('');
   const cs = {}; R.forEach(x => { cs[x.cliente] = (cs[x.cliente] || 0) + 1; });
   $('chips').innerHTML = [''].concat(Object.keys(cs).sort((a, b) => cs[b] - cs[a])).map(c => `<button data-c="${esc(c)}" class="${c === C ? 'on' : ''}">${esc(c || t.all)}</button>`).join('');
   const N = P === 'd' ? 8 : 8, fin = Math.min(KS.length, Math.max(i + 1, N)), V = KS.slice(Math.max(0, fin - N), fin).map(k => [k, de(k).length]), mx = Math.max(1, ...V.map(v => v[1]));
@@ -109,6 +110,7 @@ document.addEventListener('click', e => { const b = e.target.closest('button'); 
 async function carga() {
   try { const g = async f => { const r = await fetch(`data/${f}.csv?t=${Date.now()}`, {cache:'no-store'}); if (!r.ok) throw 0; return csv(await r.text()); };
     const [des, ord, can] = await Promise.all(['despachos', 'ordenes', 'canceladas'].map(g)), v = new Set(des.map(x => x.orden)), c = new Set(can.map(x => x.orden));
+    try { REV = await g('revision'); } catch (e) { REV = []; }
     R = des.map(x => ({...x, e:1})).concat(ord.filter(x => !v.has(x.orden) && !c.has(x.orden))); pinta();
   } catch (e) { if (!R.length) { $('num').textContent = '–'; $('st').textContent = T[L].err; } } }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) carga(); });
