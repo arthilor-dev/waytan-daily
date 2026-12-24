@@ -230,15 +230,15 @@ let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() 
 draw();
 </script><script>
 /* hora de la última revisión del WMS; si hay datos más nuevos que los de esta pestaña, se recarga sola */
-(() => { let hora = '';
+(() => { let hora = '', pend = '';
   const lang = () => L;
   const pone = () => { if (!hora) return; const [f, h] = hora.split(' '), [, m, d] = f.split('-'), e = document.getElementById('rev-ancla'); if (!e) return;
-    const x = {es:`Revisado ${+d}/${+m} ${h}`, en:`Checked ${+d}/${+m} ${h}`, zh:`${+m}月${+d}日 ${h} 已核对`}[lang()]; let b = document.getElementById('rev-h'); if (!b) { b = document.createElement('span'); b.id = 'rev-h'; b.style.cssText = 'font-size:12px;opacity:.75'; e.after(b); } b.textContent = '' + x; };
+    const x = {es:`Revisado ${+d}/${+m} ${h}`, en:`Checked ${+d}/${+m} ${h}`, zh:`${+m}月${+d}日 ${h} 已核对`}[lang()] + (pend === '' ? '' : {es:` · ${pend} por enviar`, en:` · ${pend} to ship`, zh:` · 待发货 ${pend}`}[lang()]); let b = document.getElementById('rev-h'); if (!b) { b = document.createElement('span'); b.id = 'rev-h'; b.style.cssText = 'font-size:12px;opacity:.75'; e.after(b); } b.textContent = '' + x; };
   const mira = async () => { try { const r = await fetch('data/revision.csv?t=' + Date.now(), {cache:'no-store'}); if (!r.ok) return;
       const c = (await r.text()).trim().split('\n')[1].split(','), n = c[0], vieja = (hora && hora !== n) || false;
       let ya = ''; try { ya = sessionStorage.getItem('rev-recarga'); } catch (e) {}
       if (vieja && ya !== n) { try { sessionStorage.setItem('rev-recarga', n); } catch (e) { return; } location.reload(); return; }
-      hora = n; pone(); } catch (e) {} };
+      hora = n; pend = c[3]; pone(); } catch (e) {} };
   document.addEventListener('visibilitychange', () => { if (!document.hidden) mira(); });
   document.addEventListener('click', () => setTimeout(pone)); setInterval(mira, 600000); mira(); })();
 </script>
