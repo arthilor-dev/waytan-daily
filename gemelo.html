@@ -112,7 +112,7 @@ function tr(){document.documentElement.lang=IDI;document.title=IDI==='zh'?'仓�
 document.querySelectorAll('.len button').forEach(b=>{b.classList.toggle('on',b.dataset.l===IDI);b.onclick=()=>{IDI=b.dataset.l;try{localStorage.setItem('gemelo-socios-l',IDI)}catch(e){}boton();pinta();quiz();tr();};});}
 const X=(e,z)=>IDI==='zh'?z:e;
 const A0={n:148,gente:3,mesas:2,ini:'09:00',lim:'15:00',alm:'hoy',modo:'tam',lag:33};let A={...A0};
-try{A={...A0,...JSON.parse(localStorage.getItem('gemelo-socios')||'{}')}}catch(e){}
+try{A={...A0,...JSON.parse(localStorage.getItem('gemelo-socios')||'{}')}}catch(e){}A.lag=A0.lag;
 const m=t=>{const[a,b]=(t||'08:00').split(':');return a*60+ +b},hh=x=>{x=Math.round(x);const d=Math.floor(x/1440),y=x%1440;return String(Math.floor(y/60)).padStart(2,'0')+':'+String(y%60).padStart(2,'0')+(d?` (+${d} día${d>1?'s':''})`:'')};
 
 const N=()=>A.n;
