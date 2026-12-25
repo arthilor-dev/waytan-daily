@@ -111,7 +111,9 @@ async function carga() {
   try { const g = async f => { const r = await fetch(`data/${f}.csv?t=${Date.now()}`, {cache:'no-store'}); if (!r.ok) throw 0; return csv(await r.text()); };
     const [des, ord, can] = await Promise.all(['despachos', 'ordenes', 'canceladas'].map(g)), v = new Set(des.map(x => x.orden)), c = new Set(can.map(x => x.orden));
     try { REV = await g('revision'); } catch (e) { REV = []; }
-    R = des.map(x => ({...x, e:1})).concat(ord.filter(x => !v.has(x.orden) && !c.has(x.orden))); pinta();
+    let pen = []; try { pen = await g('pendientes'); } catch (e) {}
+    const enO = new Set(ord.map(x => x.orden));
+    R = des.map(x => ({...x, e:1})).concat(ord.concat(pen.filter(x => !enO.has(x.orden))).filter(x => !v.has(x.orden) && !c.has(x.orden))); pinta();
   } catch (e) { if (!R.length) { $('num').textContent = '–'; $('st').textContent = T[L].err; } } }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) carga(); });
 pinta(); carga();
