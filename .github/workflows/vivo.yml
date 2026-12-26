@@ -1,0 +1,27 @@
+name: Avance en vivo
+on:
+  push:                      # arranca solo cuando el robot publica el surtido del día
+    branches: [main]
+    paths: ['data/ordenes.csv', 'data/canceladas.csv', 'tools/vivo.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: vivo
+  cancel-in-progress: true
+jobs:
+  vivo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        env:
+          WMS_TOKEN: ${{ secrets.WMS_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/vivo.py
+      - if: steps.v.outputs.seguir == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run vivo.yml -R "$GITHUB_REPOSITORY" --ref main
