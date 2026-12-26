@@ -5,123 +5,163 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>万泰云仓 · En vivo</title>
-<meta name="theme-color" content="#0f2357">
+<meta name="theme-color" content="#0b1b45">
 <meta name="apple-mobile-web-app-title" content="En vivo">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f3f5f9;color:#14224a;font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;font-size:16px;line-height:1.4;-webkit-text-size-adjust:100%}
-button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-button:focus-visible{outline:2px solid #5b93ea;outline-offset:2px}
+:root{--navy:#0b1b45;--navy2:#16337d;--red:#d3142f;--gold:#f5c044;--green:#35d984;--ink:#14224a;--mute:#5d6985}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#eef1f7;color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;font-size:16px;line-height:1.4;-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:3px solid #5b93ea;outline-offset:2px}
 .w{max-width:640px;margin:0 auto;padding-inline:16px}
-header{background:#0f2357;color:#fff;border-bottom:3px solid #c8102e;padding:calc(10px + env(safe-area-inset-top)) 0 22px}
-.top{display:flex;align-items:center;gap:10px}
-.top img{height:40px;background:#fff;border-radius:6px;padding:2px}
-.top p{margin:0;flex:1;min-width:0;font-weight:700}.top small{display:block;font-weight:400;font-size:12px;color:#c9d5f0}
-.lang{display:flex;border:1px solid rgba(255,255,255,.35)}
-.lang button{background:none;border:0;color:#dbe4f7;min-width:42px;min-height:40px;font-size:13px}
-.lang button.on{background:#fff;color:#0f2357;font-weight:700}
-.lab{text-align:center;color:#c9d5f0;margin:0}
-main{padding:16px 0 calc(28px + env(safe-area-inset-bottom))}
-section{background:#fff;border:1px solid #e3e7ef;border-radius:10px;padding:16px;margin-bottom:12px}
-h2{font-size:16px;margin:0 0 12px;padding-left:10px;border-left:3px solid #c8102e}
-.all{display:block;text-align:center;padding:14px;color:#1f55b0}
-.viv{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 0;font-size:14px;color:#dbe4f7}
-.viv i{width:10px;height:10px;border-radius:50%;background:#3ddc84;flex:none}.viv.ok i{animation:pu 1.6s ease-out infinite}.viv.no i{background:#ffb020}.viv.fin i{background:#9fb2da}
-@keyframes pu{0%{box-shadow:0 0 0 0 rgba(61,220,132,.65)}100%{box-shadow:0 0 0 12px rgba(61,220,132,0)}}
-.ring{position:relative;width:min(230px,62vw);margin:12px auto 4px}.ring svg{display:block;width:100%;transform:rotate(-90deg)}
-.ring circle{fill:none;stroke-width:11}.ring .a{stroke:rgba(255,255,255,.14)}.ring .b{stroke:#3ddc84;stroke-linecap:round;transition:stroke-dashoffset 1s ease}
-.ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.ring b{font-size:clamp(44px,14vw,56px);line-height:1;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em}.ring span{font-size:14px;color:#c9d5f0;margin-top:4px}
-.k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;text-align:center}.k div{background:rgba(255,255,255,.09);border-radius:10px;padding:10px 4px}.k b{display:block;font-size:22px;font-variant-numeric:tabular-nums;line-height:1.2}.k span{font-size:12px;color:#c9d5f0}
-.fr{margin:14px 0 0;text-align:center;font-size:15px;min-height:1.4em}
-.av{padding:9px 0}.av+.av{border-top:1px solid #edf0f5}.av p{display:flex;justify-content:space-between;gap:10px;margin:0 0 6px;font-size:15px}.av p b{font-variant-numeric:tabular-nums;white-space:nowrap}.av small{display:block;color:#5d6985;font-size:12.5px;margin-top:5px}
-.av u{display:block;height:14px;background:#e8ecf4;border-radius:7px;overflow:hidden;text-decoration:none}.av u i{display:block;height:100%;border-radius:7px;background:#2f6fd6;transition:width 1s ease}.av.ya u i{background:#1f9d57}
-.hs{display:flex;align-items:flex-end;gap:3px;height:130px}.hs div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:11px;font-variant-numeric:tabular-nums}.hs i{width:100%;max-width:40px;background:#a9bddf;border-radius:3px 3px 0 0;margin:2px 0 5px}.hs .on i{background:#c8102e}.hs span{color:#5d6985;font-size:10.5px;height:14px;white-space:nowrap}
-.gt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.gt button{min-height:40px;padding:0 14px;border:1px solid #cfd6e4;border-radius:99px;background:#fff;font-size:14px}.gt button.on{background:#0f2357;border-color:#0f2357;color:#fff;font-weight:700}
-.f{display:grid;grid-template-columns:4.6em 1fr auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #edf0f5;font-size:14.5px}.f>b{color:#0f2357}.f span{overflow-wrap:anywhere}.f span small{display:block;color:#5d6985;font-size:12px}.f em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
-.no{color:#5d6985;margin:0}
-.rs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;text-align:center}.rs div{background:#f3f5f9;border-radius:10px;padding:10px 4px}.rs b{display:block;font-size:20px;line-height:1.2;font-variant-numeric:tabular-nums}.rs span{font-size:12px;color:#5d6985}
-.d{display:block;width:100%;border:0;border-top:1px solid #edf0f5;background:none;padding:11px 0;text-align:start}.d .l1{display:flex;justify-content:space-between;gap:10px;font-size:15px}.d .l1 b{font-variant-numeric:tabular-nums;white-space:nowrap}.d .l1 span::first-letter{text-transform:uppercase}
-.d u{display:block;height:10px;background:#e8ecf4;border-radius:5px;overflow:hidden;text-decoration:none;margin:6px 0}.d u i{display:block;height:100%;border-radius:5px;background:#a9bddf}.d.m u i{background:#1f9d57}.d.h u i{background:#2f6fd6}
-.d small{display:flex;justify-content:space-between;gap:10px;color:#5d6985;font-size:13px;font-variant-numeric:tabular-nums}.dx{padding:4px 0 14px}.dx p{margin:0 0 6px;font-size:13.5px;color:#5d6985}
-.mas{display:block;width:100%;min-height:44px;margin-top:6px;border:1px solid #cfd6e4;border-radius:99px;background:#fff;font-size:14px}
-@media(min-width:900px){.w{max-width:1080px}main{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}main section{margin:0}main .all,main .an{grid-column:1/-1}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+header{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 25%,var(--navy2),var(--navy) 70%);color:#fff;border-bottom:4px solid var(--red);padding:calc(10px + env(safe-area-inset-top)) 0 18px}
+#cf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.top{display:flex;align-items:center;gap:10px}.top img{height:40px;background:#fff;border-radius:6px;padding:2px}.top p{margin:0;flex:1;min-width:0;font-weight:700}.top small{display:block;font-weight:400;font-size:13px;color:#c9d5f0}.top small::first-letter{text-transform:uppercase}
+.lang{display:flex;border:1px solid rgba(255,255,255,.35)}.lang button{background:none;border:0;color:#dbe4f7;min-width:42px;min-height:40px;font-size:13px}.lang button.on{background:#fff;color:var(--navy);font-weight:700}
+.viv{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 0;font-size:14px;color:#dbe4f7}.viv i{width:10px;height:10px;border-radius:50%;background:#9fb2da;flex:none}.viv.ok i{background:var(--green);animation:pu 1.6s ease-out infinite}.viv.no i{background:#ffb020}
+@keyframes pu{0%{box-shadow:0 0 0 0 rgba(53,217,132,.7)}100%{box-shadow:0 0 0 13px rgba(53,217,132,0)}}
+.ring{position:relative;width:min(236px,60vw);margin:10px auto 0}.ring svg{display:block;width:100%;transform:rotate(-90deg);overflow:visible}
+.ring circle{fill:none;stroke-width:12}.ring .a{stroke:rgba(255,255,255,.12)}.ring .b{stroke:url(#gr);stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(53,217,132,.55))}
+.ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.ring b{font-size:clamp(54px,18vw,72px);line-height:1;font-weight:800;letter-spacing:-.04em}.ring span{font-size:14px;color:#c9d5f0;margin-top:3px}.ring b.cien{font-size:clamp(46px,15vw,58px)}.ring em{font-style:normal;font-size:19px;font-weight:700;color:var(--gold);min-height:1.4em}
+.ring.lat{animation:lat .5s ease}@keyframes lat{40%{transform:scale(1.06)}}
+.esc{position:relative;height:88px;margin:6px 0 0;overflow:hidden}
+.esc .caj{position:absolute;left:0;right:96px;bottom:14px;height:30px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='30'%3E%3Cg%3E%3Crect x='6' y='6' width='30' height='24' rx='2' fill='%23d9a066'/%3E%3Crect x='18' y='6' width='6' height='24' fill='%23f0cf9c'/%3E%3Crect x='54' y='13' width='22' height='17' rx='2' fill='%23c98b4e'/%3E%3Crect x='62' y='13' width='5' height='17' fill='%23f0cf9c'/%3E%3Crect x='94' y='2' width='26' height='28' rx='2' fill='%23e0ab74'/%3E%3Crect x='104' y='2' width='6' height='28' fill='%23f7dcb0'/%3E%3C/g%3E%3C/svg%3E");background-repeat:repeat-x;animation:mv var(--v,2.4s) linear infinite;animation-play-state:paused;-webkit-mask:linear-gradient(90deg,transparent,#000 18%);mask:linear-gradient(90deg,transparent,#000 18%)}
+.esc .ban{position:absolute;left:0;right:96px;bottom:4px;height:10px;border-radius:5px;background:repeating-linear-gradient(90deg,#4a65a8 0 10px,#35508f 10px 20px);background-size:20px 100%;animation:bn calc(var(--v,2.4s)/6.6) linear infinite;animation-play-state:paused}
+.esc.mv .caj,.esc.mv .ban{animation-play-state:running}.esc.fin .caj{opacity:0;transition:opacity .5s}
+@keyframes mv{to{background-position-x:132px}}@keyframes bn{to{background-position-x:20px}}
+.esc .cam{position:absolute;right:0;bottom:0;width:158px;height:84px}.esc.mv .cam{animation:tr .28s linear infinite alternate}@keyframes tr{to{transform:translateY(-1px)}}
+.cam .pt{opacity:0;transition:opacity .6s}.esc.fin .pt{opacity:1}
+.k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:center}.k div{background:rgba(255,255,255,.1);border-radius:12px;padding:10px 4px}.k b{display:block;font-size:24px;line-height:1.2}.k span{font-size:13px;color:#c9d5f0}
+.fr{margin:12px 0 0;text-align:center;font-size:15px;min-height:1.4em}
+.rep{display:flex;align-items:center;justify-content:center;gap:9px;margin:12px auto 0;min-height:48px;padding:0 24px;border:0;border-radius:99px;background:var(--red);color:#fff;font-weight:700;box-shadow:0 6px 18px rgba(211,20,47,.4)}.rep:active{transform:scale(.97)}.rep svg{width:15px;height:15px;fill:#fff}
+main{padding:14px 0 calc(28px + env(safe-area-inset-bottom))}
+section{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(20,34,74,.08)}
+h2{font-size:17px;margin:0 0 12px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:#e9edf5;border-radius:10px;padding:4px;margin-bottom:12px}.seg button{border:0;background:none;border-radius:7px;min-height:42px;font-size:14px;color:var(--mute)}.seg button.on{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(20,34,74,.18)}
+.cols{display:flex;gap:6px;overflow-x:auto;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none}.cols::-webkit-scrollbar{display:none}
+.cols button{flex:1 0 40px;border:0;background:none;padding:0;text-align:center;font-size:12.5px}.cols .z{position:relative;display:block;height:176px}
+.cols .z i{position:absolute;left:4px;right:4px;border-radius:6px 6px 2px 2px;background:#a9bddf;transform-origin:bottom;animation:sube .7s cubic-bezier(.2,.9,.25,1.15) both;animation-delay:calc(var(--n)*22ms);transition:bottom .5s,height .5s,background .2s}.quieto .z i{animation:none}
+.cols .z b{position:absolute;left:0;right:0;font-weight:700;transition:bottom .5s}.cols .z svg{position:absolute;left:50%;width:18px;height:18px;margin-left:-9px;transition:bottom .5s}
+.cols .r .z i{background:var(--gold)}.cols .on .z i{background:var(--red)}.cols .on{font-weight:700}.cols small{display:block;font-size:12px;color:var(--mute);line-height:1.25}.cols .on small{color:var(--red)}
+@keyframes sube{from{transform:scaleY(0)}}
+.dice{margin:14px 0 0;padding:12px 14px;border-radius:10px;background:#f3f6fc;font-size:15px}.dice b{color:var(--ink)}.dice .up{color:#137a45;font-weight:700}.dice .dn{color:#b3122a;font-weight:700}
+.med{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.med:empty{display:none}.med span{display:inline-flex;align-items:center;gap:6px;background:#fff3d1;color:#6b4a00;border-radius:99px;padding:4px 12px 4px 8px;font-size:13px;font-weight:700}.med svg{width:16px;height:16px}
+.hs{display:flex;align-items:flex-end;gap:3px;height:140px}.hs div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:11.5px}.hs i{width:100%;max-width:44px;background:linear-gradient(#5b93ea,#2f6fd6);border-radius:4px 4px 0 0;margin:2px 0 5px;transition:height .25s}.hs .on i{background:var(--red)}.hs span{color:var(--mute);font-size:11px;height:15px;white-space:nowrap}
+.av{padding:9px 0}.av p{display:flex;justify-content:space-between;gap:10px;margin:0 0 6px;font-size:15px}.av p b{white-space:nowrap}.av small{display:block;color:var(--mute);font-size:13px;margin-top:5px}
+.av u{display:block;height:16px;background:#e8ecf4;border-radius:8px;overflow:hidden;text-decoration:none}.av u i{display:block;height:100%;border-radius:8px;background:#2f6fd6;transition:width 1s ease}.av.ya u i{background:#1f9d57}.vivo .av:not(.ya) u i{background:repeating-linear-gradient(120deg,#2f6fd6 0 14px,#4a86e4 14px 28px);background-size:33px 100%;animation:ry 1s linear infinite}@keyframes ry{to{background-position-x:32.3px}}
+.gt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.gt button{min-height:42px;padding:0 14px;border:1px solid #cfd6e4;border-radius:99px;background:#fff;font-size:14px}.gt button.on{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+.f{display:grid;grid-template-columns:4.6em 1fr auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #edf0f5;font-size:14.5px}.f span{overflow-wrap:anywhere}.f span small{display:block;color:var(--mute);font-size:13px}.f em{font-style:normal;font-weight:700}
+.no{color:var(--mute);margin:10px 0 0;font-size:13px}.all{display:block;text-align:center;padding:14px;color:#1f55b0}
+@media(min-width:900px){.w{max-width:1080px}.hero{display:grid;grid-template-columns:300px 1fr;gap:10px 44px;align-items:center;margin-top:8px}.ring{width:270px}.ring b{font-size:78px}.ring b.cien{font-size:64px}.rep{margin:14px 0 0}.fr{text-align:start}main{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}main section{margin:0}main .all,main .an{grid-column:1/-1}.cols .z{height:210px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><div class="w">
+<header><canvas id="cf" aria-hidden="true"></canvas><div class="w">
   <div class="top"><img src="logo-pedidos.png" alt="万泰云仓"><p><span id="tt"></span><small id="up"></small></p><div class="lang" id="lang"><button data-l="es">ES</button><button data-l="en">EN</button><button data-l="zh">中文</button></div></div>
   <div class="viv" id="viv" role="status"><i></i><span></span></div>
-  <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="a" cx="60" cy="60" r="52"/><circle class="b" id="arc" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg><div><b id="pc">–</b><span id="de"></span></div></div>
-  <div class="k" id="k"></div>
-  <p class="fr" id="fr"></p>
+  <div class="hero">
+    <div class="ring" id="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5c044"/><stop offset=".55" stop-color="#35d984"/></linearGradient></defs><circle class="a" cx="60" cy="60" r="52"/><circle class="b" id="arc" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg><div><em id="re"></em><b id="pc">–</b><span id="de"></span></div></div>
+    <div>
+      <div class="esc" id="esc" aria-hidden="true"><div class="caj"></div><div class="ban"></div>
+        <svg class="cam" viewBox="0 0 158 84"><rect x="0" y="8" width="104" height="60" rx="4" fill="#fff"/><rect x="5" y="13" width="94" height="50" rx="2" fill="#0f2a66"/><g id="car"></g><g class="pt"><rect x="5" y="13" width="94" height="50" rx="2" fill="#d3142f"/><text x="52" y="44" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">万泰云仓</text></g><path d="M108 26h24l18 20v22h-42z" fill="#d3142f"/><path d="M114 32h15l12 14h-27z" fill="#bfe0ff"/><rect x="146" y="52" width="6" height="8" rx="2" fill="#f5c044"/><g fill="#0a1230" stroke="#cfd8ec" stroke-width="3"><circle cx="26" cy="72" r="9"/><circle cx="84" cy="72" r="9"/><circle cx="130" cy="72" r="9"/></g></svg></div>
+      <div class="k" id="k"></div>
+      <p class="fr" id="fr"></p>
+      <button class="rep" id="rep"><svg viewBox="0 0 12 12" aria-hidden="true"><path id="ico" d="M2 0l10 6-10 6z"/></svg><span></span></button>
+    </div>
+  </div>
 </div></header>
-<main class="w">
-  <section><h2 id="h1"></h2><div id="pl"></div></section>
-  <section><h2 id="h2"></h2><div id="ge"></div></section>
-  <section class="an"><h2 id="h3"></h2><div class="hs" id="hs"></div></section>
-  <section class="an"><h2 id="h5"></h2><div class="rs" id="rs"></div><div id="di"></div><button class="mas" id="mas"></button><p class="no" id="nt" style="font-size:12.5px;margin-top:10px"></p></section>
+<main class="w" id="main">
+  <section class="an" id="sd"><h2 id="h5"></h2><div class="seg" id="seg"><button data-m="o"></button><button data-m="r"></button><button data-m="h"></button></div><div class="cols" id="cols"></div><div class="dice" id="dice"></div></section>
+  <section class="an" id="sh"><h2 id="h3"></h2><div class="hs" id="hs"></div></section>
+  <section id="sg"><h2 id="h2"></h2><div id="ge"></div></section>
+  <section id="sp"><h2 id="h1"></h2><div id="pl"></div></section>
   <section class="an" id="sf"><h2 id="h4"></h2><div class="gt" id="gt"></div><div id="fa"></div></section>
+  <p class="no an" id="nt"></p>
   <a class="all" href="./" id="all"></a>
 </main>
 <script>
 const T = {
- es:{loc:'es-MX', t:'Avance en vivo', viv:'En vivo', hace:s=>s < 90 ? 'hace un momento' : `hace ${Math.round(s/60)} min`, no:h=>`Sin datos nuevos desde las ${h}`, fin:h=>`Terminado a las ${h}`, de:(a,b)=>`${a} de ${b} órdenes`, k:['Faltan','Por hora','Terminan'], pau:h=>`Última guía a las ${h}. Sin guías nuevas desde entonces.`, ini:'Todavía no se etiqueta ninguna orden.', ult:h=>`Última guía: ${h}`, lis:'Todas las órdenes están etiquetadas.', sal:n=>`${n} ya con salida.`, h:['Por picking list','Por persona','Guías cada 10 minutos','Falta por etiquetar'], pz:(a,b)=>`${a} de ${b} piezas`, todo:'Todos', ub:'sin ubic.', pzs:'pzs', pz1:'pz', nada:'Nada pendiente.', hoy:'Hoy no hay surtido en curso.', err:'No se pudo cargar el avance. Revisa tu conexión.', full:'Ver tablero completo', q:{Encargado:'Encargado'}, r5:'Resumen por día', rs:['Órdenes por día','Mejor ritmo','Terminan (promedio)'], ph:n=>`${n} por hora`, ord:n=>`${n} órdenes`, du:(h,m)=>h ? `${h} h ${m} min` : `${m} min`, ps:x=>`Pausas largas: ${x} (no cuentan en el ritmo).`, curso:'en curso', mas:'Ver todos los días', men:'Ver menos', nt:'Horas de la primera y la última guía de cada día. El ritmo no cuenta pausas de más de 30 minutos. Toca un día para ver el detalle.', ex:'Una orden cuenta como hecha cuando se imprime su guía en el WMS.', tm:{CHICO:'chico',MEDIANO:'mediano',GRANDE:'grande'}},
- en:{loc:'en-US', t:'Live progress', viv:'Live', hace:s=>s < 90 ? 'just now' : `${Math.round(s/60)} min ago`, no:h=>`No new data since ${h}`, fin:h=>`Finished at ${h}`, de:(a,b)=>`${a} of ${b} orders`, k:['Left','Per hour','Done by'], pau:h=>`Last label at ${h}. No new labels since then.`, ini:'No orders labeled yet.', ult:h=>`Last label: ${h}`, lis:'All orders are labeled.', sal:n=>`${n} already shipped.`, h:['By picking list','By person','Labels every 10 minutes','Still to label'], pz:(a,b)=>`${a} of ${b} units`, todo:'All', ub:'no loc.', pzs:'units', pz1:'unit', nada:'Nothing left.', hoy:'No picking in progress today.', err:'Could not load the progress. Check your connection.', full:'Open full dashboard', q:{Encargado:'Supervisor'}, r5:'Daily summary', rs:['Orders per day','Best pace','Finish (average)'], ph:n=>`${n} per hour`, ord:n=>`${n} orders`, du:(h,m)=>h ? `${h} h ${m} min` : `${m} min`, ps:x=>`Long breaks: ${x} (not counted in the pace).`, curso:'in progress', mas:'Show all days', men:'Show less', nt:'Times of the first and last label each day. The pace leaves out breaks longer than 30 minutes. Tap a day for detail.', ex:'An order counts as done when its label is printed in the WMS.', tm:{CHICO:'small',MEDIANO:'medium',GRANDE:'large'}},
- zh:{loc:'zh-CN', t:'拣货实时进度', viv:'实时', hace:s=>s < 90 ? '刚刚更新' : `${Math.round(s/60)}分钟前`, no:h=>`${h} 之后没有新数据`, fin:h=>`${h} 已完成`, de:(a,b)=>`已完成 ${a} / ${b} 单`, k:['剩余','每小时','预计完成'], pau:h=>`最后一张面单 ${h}，之后没有新面单。`, ini:'还没有订单打印面单。', ult:h=>`最后一张面单：${h}`, lis:'所有订单已贴单。', sal:n=>`其中 ${n} 单已出库。`, h:['按拣货单','按人员','每10分钟面单数','待贴单'], pz:(a,b)=>`${a} / ${b} 件`, todo:'全部', ub:'无库位', pzs:'件', nada:'没有待处理。', hoy:'今天没有进行中的拣货。', err:'进度加载失败，请检查网络。', full:'查看完整看板', q:{Encargado:'主管'}, r5:'每日汇总', rs:['日均订单','最快速度','平均完成时间'], ph:n=>`每小时 ${n} 单`, ord:n=>`${n} 单`, du:(h,m)=>h ? `${h}小时${m}分` : `${m}分钟`, ps:x=>`长时间停顿：${x}（不计入速度）。`, curso:'进行中', mas:'查看全部日期', men:'收起', nt:'时间为每天第一张和最后一张面单。速度不含超过30分钟的停顿。点击日期查看详情。', ex:'在WMS中打印面单后，订单计为完成。', tm:{CHICO:'小件',MEDIANO:'中件',GRANDE:'大件'}}};
+ es:{loc:'es-MX', t:'Avance en vivo', viv:'En vivo', hace:s=>s < 90 ? 'hace un momento' : `hace ${Math.round(s/60)} min`, no:h=>`Sin datos nuevos desde las ${h}`, fin:h=>`Terminado a las ${h}`, hoy:'Hoy no hay surtido en curso.', de:(a,b)=>`${a} de ${b} órdenes`, k:['Faltan','Por hora','Terminan'], k2:['Primera guía','Por hora','Última guía'], pau:h=>`Última guía a las ${h}. Sin guías nuevas desde entonces.`, ini:'Todavía no se etiqueta ninguna orden.', ult:h=>`Última guía: ${h}`, lis:'¡Todo listo! No falta ninguna orden.', sal:'¡Todo listo y con salida!', rep:'Ver cómo fue el día', rep2:'Ver cómo va el día', sal2:'Saltar', h:['Por picking list','Por persona','Guías cada 10 minutos','Falta por etiquetar','Día por día'], m:['Órdenes','Por hora','Horario'], pz:(a,b)=>`${a} de ${b} piezas`, ord:n=>`${n} órdenes`, todo:'Todos', ub:'sin ubic.', pzs:n=>n === 1 ? 'pz' : 'pzs', err:'No se pudo cargar el avance. Revisa tu conexión.', full:'Ver tablero completo', q:{}, tm:{CHICO:'chico',MEDIANO:'mediano',GRANDE:'grande'}, du:(h,m)=>h ? `${h} h ${m} min` : `${m} min`,
+  me:['Mejor ritmo','Más órdenes','Terminó más temprano'], d1:(n,d)=>`${n} órdenes en ${d}.`, d2:(v,x)=>x ? `Ritmo <span class="${x > 0 ? 'up' : 'dn'}">${Math.abs(x)}% ${x > 0 ? 'más rápido' : 'más lento'}</span> que el promedio.` : 'Ritmo igual al promedio.', d3:(d,a)=>`Terminaron <span class="${a ? 'up' : 'dn'}">${d} ${a ? 'antes' : 'después'}</span> de lo normal.`, d4:d=>`Hubo pausas largas: ${d}.`, nt:'Una orden cuenta como hecha cuando se imprime su guía en el WMS. El ritmo no cuenta pausas de más de 30 minutos.'},
+ en:{loc:'en-US', t:'Live progress', viv:'Live', hace:s=>s < 90 ? 'just now' : `${Math.round(s/60)} min ago`, no:h=>`No new data since ${h}`, fin:h=>`Finished at ${h}`, hoy:'No picking in progress today.', de:(a,b)=>`${a} of ${b} orders`, k:['Left','Per hour','Done by'], k2:['First label','Per hour','Last label'], pau:h=>`Last label at ${h}. No new labels since then.`, ini:'No orders labeled yet.', ult:h=>`Last label: ${h}`, lis:'All done! No orders left.', sal:'All done and shipped!', rep:'Replay the day', rep2:'Replay the day so far', sal2:'Skip', h:['By picking list','By person','Labels every 10 minutes','Still to label','Day by day'], m:['Orders','Per hour','Schedule'], pz:(a,b)=>`${a} of ${b} units`, ord:n=>`${n} orders`, todo:'All', ub:'no loc.', pzs:n=>n === 1 ? 'unit' : 'units', err:'Could not load the progress. Check your connection.', full:'Open full dashboard', q:{Encargado:'Supervisor'}, tm:{CHICO:'small',MEDIANO:'medium',GRANDE:'large'}, du:(h,m)=>h ? `${h} h ${m} min` : `${m} min`,
+  me:['Best pace','Most orders','Earliest finish'], d1:(n,d)=>`${n} orders in ${d}.`, d2:(v,x)=>x ? `Pace <span class="${x > 0 ? 'up' : 'dn'}">${Math.abs(x)}% ${x > 0 ? 'faster' : 'slower'}</span> than average.` : 'Pace equal to the average.', d3:(d,a)=>`Finished <span class="${a ? 'up' : 'dn'}">${d} ${a ? 'earlier' : 'later'}</span> than usual.`, d4:d=>`There were long breaks: ${d}.`, nt:'An order counts as done when its label is printed in the WMS. The pace leaves out breaks longer than 30 minutes.'},
+ zh:{loc:'zh-CN', t:'拣货实时进度', viv:'实时', hace:s=>s < 90 ? '刚刚更新' : `${Math.round(s/60)}分钟前`, no:h=>`${h} 之后没有新数据`, fin:h=>`${h} 已完成`, hoy:'今天没有进行中的拣货。', de:(a,b)=>`已完成 ${a} / ${b} 单`, k:['剩余','每小时','预计完成'], k2:['第一张面单','每小时','最后一张面单'], pau:h=>`最后一张面单 ${h}，之后没有新面单。`, ini:'还没有订单打印面单。', ult:h=>`最后一张面单：${h}`, lis:'全部完成！没有剩余订单。', sal:'全部完成并已出库！', rep:'回放当天进度', rep2:'回放目前进度', sal2:'跳过', h:['按拣货单','按人员','每10分钟面单数','待贴单','每日对比'], m:['订单数','每小时','时间段'], pz:(a,b)=>`${a} / ${b} 件`, ord:n=>`${n} 单`, todo:'全部', ub:'无库位', pzs:()=>'件', err:'进度加载失败，请检查网络。', full:'查看完整看板', q:{Encargado:'主管'}, tm:{CHICO:'小件',MEDIANO:'中件',GRANDE:'大件'}, du:(h,m)=>h ? `${h}小时${m}分` : `${m}分钟`,
+  me:['最快速度','订单最多','完成最早'], d1:(n,d)=>`${d}完成 ${n} 单。`, d2:(v,x)=>x ? `速度比平均<span class="${x > 0 ? 'up' : 'dn'}">${x > 0 ? '快' : '慢'} ${Math.abs(x)}%</span>。` : '速度与平均持平。', d3:(d,a)=>`比平时<span class="${a ? 'up' : 'dn'}">${a ? '早' : '晚'}${d}</span>完成。`, d4:d=>`有长时间停顿：${d}。`, nt:'在WMS中打印面单后，订单计为完成。速度不含超过30分钟的停顿。'}};
 const $ = i => document.getElementById(i), esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let DS = [], TODO = false, AB = '', L = 'zh', A = null, Q = '', ERR = false, API = 0;
+const CAL = matchMedia('(prefers-reduced-motion:reduce)').matches, MED = '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 0h3l1 5 1-5h3l-2 8H7z" fill="#d3142f"/><circle cx="9" cy="12" r="5.5" fill="#f5c044" stroke="#c98e12"/><path d="M9 9l.9 1.9 2 .2-1.5 1.4.4 2L9 13.500l-1.800 1 .4-2L6.100 11.100l2-.2z" fill="#8a5a00"/></svg>';
+let L = 'zh', A = null, Q = '', ERR = false, API = 0, DS = [], S = '', MT = 'o', AN = null, VI = false, HE = 0, CUAL = '';
 try { L = localStorage.getItem('kpi-surtido-lang') || 'zh'; } catch (e) {} if (!T[L]) L = 'zh';
-const ahora = () => Date.now() - 6 * 36e5, ms = h => Date.parse(h.replace(' ', 'T') + 'Z'), min = h => +h.slice(0, 2) * 60 + +h.slice(3, 5), hm = m => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(Math.round(m) % 60).padStart(2, '0')}`;
-function barras(M, c) { const a = Math.floor(M[0] / 10), z = Math.max(a, Math.floor((c || M[M.length - 1]) / 10)), B = []; for (let x = c ? Math.max(a, z - 23) : a; x <= z; x++) B.push([x, M.filter(m => Math.floor(m / 10) === x).length]);
-  // si el día trae horas sin nada, se agrupa por media hora para que quepa
-  const g = B.length > 24 ? 3 : 1, V = []; B.forEach(([x, v]) => { const k = Math.floor(x / g) * g, u = V[V.length - 1]; if (u && u[0] === k) u[1] += v; else V.push([k, v]); });
-  const mx = Math.max(1, ...V.map(b => b[1])), paso = Math.ceil(V.length / 6);
-  return V.map(([x, v], i) => `<div class="${c && i === V.length - 1 ? 'on' : ''}">${v || ''}<i style="height:${v ? Math.max(3, Math.round(88 * v / mx)) : 1}px"></i><span>${(V.length - 1 - i) % paso === 0 ? hm(x * 10) : ''}</span></div>`).join(''); }
+const ahora = () => Date.now() - 6 * 36e5, hoy = () => new Date(ahora()).toISOString().slice(0, 10), ms = h => Date.parse(h.replace(' ', 'T') + 'Z'), min = h => +h.slice(0, 2) * 60 + +h.slice(3, 5), hm = m => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(Math.floor(m) % 60).padStart(2, '0')}`;
+const n = v => Number(v).toLocaleString(T[L].loc), du = m => T[L].du(Math.floor(m / 60), Math.round(m) % 60), fc = (f, o) => new Date(f + 'T12:00:00Z').toLocaleDateString(T[L].loc, {timeZone:'UTC', ...o});
 const ritmo = M => { let p = 0; for (let i = 1; i < M.length; i++) if (M[i] - M[i-1] > 30) p += M[i] - M[i-1]; const act = M[M.length-1] - M[0] - p; return {p, v: M.length > 4 && act > 4 ? M.length / act * 60 : 0}; };
-function dias() {
-  const t = T[L], n = v => Number(v).toLocaleString(t.loc), D = DS.map(x => ({f:x.fecha, M:x.minutos.split(' ').map(Number), g:x.gente ? x.gente.split('|').map(y => y.split(':')) : []})).filter(x => !A || x.f !== A.fecha || A.fin && Object.values(A.horas).filter(Boolean).length <= x.M.length);
-  if (A && A.hechas && !D.some(x => x.f === A.fecha)) { const M = Object.values(A.horas).filter(Boolean).map(min).sort((a, b) => a - b); if (M.length) D.push({f:A.fecha, M, g:A.gente.map(r => [r[0], r[2]]), vivo:!A.fin}); }
-  D.sort((a, b) => a.f < b.f ? 1 : -1); D.forEach(x => Object.assign(x, ritmo(x.M))); const C = D.filter(x => !x.vivo);
-  $('h5').textContent = t.r5; $('h5').parentNode.hidden = !D.length; if (!D.length) return;
-  const du = m => t.du(Math.floor(m / 60), m % 60), mj = Math.max(0, ...C.map(x => x.v)), md = C.find(x => x.v === mj), fc = (f, o) => new Date(f + 'T12:00:00Z').toLocaleDateString(t.loc, {timeZone:'UTC', ...o}), av = k => C.reduce((a, x) => a + k(x), 0) / (C.length || 1);
-  $('rs').innerHTML = [[n(Math.round(av(x => x.M.length))), t.rs[0]], [md ? n(Math.round(mj)) + '/h' : '–', t.rs[1] + (md ? ' · ' + fc(md.f, {day:'numeric', month:'numeric'}) : '')], [C.length ? hm(av(x => x.M[x.M.length-1])) : '–', t.rs[2]]].map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
-  $('di').innerHTML = (TODO ? D : D.slice(0, 6)).map(x => { const a = x.M[0], z = x.M[x.M.length-1], ab = AB === x.f;
-    return `<button class="d ${x === md ? 'm' : ''} ${ab ? 'h' : ''}" data-d="${esc(x.f)}" aria-expanded="${ab}"><span class="l1"><span>${esc(fc(x.f, {weekday:'short', day:'numeric', month:'short'}))}${x.vivo ? ' · ' + esc(t.curso) : ''}</span><b>${esc(t.ord(n(x.M.length)))}</b></span><u><i style="width:${mj ? Math.min(100, 100 * x.v / mj) : 0}%"></i></u><small><span>${hm(a)} – ${hm(z)} · ${esc(du(z - a))}</span><span>${x.v ? esc(t.ph(n(Math.round(x.v)))) : '–'}</span></small></button>` +
-      (ab ? `<div class="dx">${x.g.length ? `<p>${x.g.map(([k, v]) => esc((t.q[k] || k) + ': ' + v)).join(' · ')}</p>` : ''}${x.p ? `<p>${esc(t.ps(du(x.p)))}</p>` : ''}<div class="hs">${barras(x.M, 0)}</div></div>` : ''); }).join('');
-  $('mas').hidden = D.length <= 6; $('mas').textContent = TODO ? t.men : t.mas; $('nt').textContent = t.nt; }
-function pinta() { dias(); pinta1(); }
-function pinta1() {
-  const t = T[L], n = v => Number(v).toLocaleString(t.loc); document.documentElement.lang = L; $('tt').textContent = t.t; $('all').textContent = t.full; t.h.forEach((x, i) => $('h' + (i + 1)).textContent = x);
+function dias() { const D = DS.filter(x => !A || x.f !== A.fecha).map(x => ({...x, tot:x.M.length}));
+  if (A) { const M = Object.values(A.horas).filter(Boolean).map(min).sort((a, b) => a - b), c = DS.find(x => x.f === A.fecha); D.push({f:A.fecha, M:c && c.M.length >= A.hechas && A.fin ? c.M : M, tot:A.total, g:A.gente.map(r => [r[0], r[2]]), act:true, vivo:!A.fin}); }
+  D.sort((a, b) => a.f < b.f ? -1 : 1); D.forEach(x => Object.assign(x, x.M.length ? ritmo(x.M) : {p:0, v:0})); return D; }
+$('car').innerHTML = Array.from({length:18}, (_, i) => `<rect x="${8 + (i % 6) * 15}" y="${48 - Math.floor(i / 6) * 16}" width="13" height="14" rx="1.500" fill="${['#d9a066','#c98b4e','#e0ab74'][i % 3]}"/>`).join('');
+const CJ = [...$('car').children];
+function aro(p, cuenta, tot, reloj) { $('pc').textContent = (p < 1 ? Math.floor(100 * p) : 100) + '%'; $('pc').classList.toggle('cien', p >= 1); $('de').textContent = T[L].de(n(cuenta), n(tot)); $('re').textContent = reloj || ''; const a = $('arc'); a.style.strokeDashoffset = 326.7 * (1 - p); a.style.opacity = p ? 1 : 0; CJ.forEach((c, i) => c.style.opacity = i < Math.round(18 * p) || p > 0 && !i ? 1 : 0); }
+function barras(M, c, v) { const a = Math.floor(M[0] / 10), z = Math.max(a, Math.floor((c || M[M.length-1]) / 10)), B = []; for (let x = a; x <= z; x++) B.push([x, 0]); M.forEach(m => { const u = B[Math.floor(m / 10) - a]; if (u) u[1]++; });
+  const g = B.length > 26 ? 3 : 1, V = []; B.forEach(([x, q]) => { const k = Math.floor(x / g) * g, u = V[V.length-1]; if (u && u[0] === k) u[1] += q; else V.push([k, q]); });
+  const mx = Math.max(1, ...V.map(b => b[1])), paso = Math.ceil(V.length / 6), H = {}; if (v !== undefined) { M.forEach(m => { if (m <= v) { const k = Math.floor(Math.floor(m / 10) / g) * g; H[k] = (H[k] || 0) + 1; } }); }
+  return V.map(([x, q], i) => { const y = v === undefined ? q : H[x] || 0, on = v === undefined ? c && i === V.length - 1 : v >= x * 10 && v < (x + g) * 10; return `<div class="${on ? 'on' : ''}">${y || ''}<i style="height:${y ? Math.max(3, Math.round(96 * y / mx)) : 1}px"></i><span>${(V.length - 1 - i) % paso === 0 ? hm(x * 10) : ''}</span></div>`; }).join(''); }
+// repetición: recorre el día desde la primera hasta la última guía en unos segundos
+function repite(d) { if (!d || d.M.length < 5 || CAL) return pinta(); const M = d.M, a = M[0], z = M[M.length-1], dur = 6500, J = []; let t = a; M.forEach((m, i) => { const s = i ? m - M[i-1] : 0; J.push([m, s > 30 ? 6 : s]); });
+  // las pausas largas se saltan rápido
+  let ac = 0; const X = J.map(([m, s]) => [m, ac += s]), tot = ac || 1; AN = {f:d.f, t0:performance.now()}; const yo = AN; $('esc').className = 'esc mv'; botones(d); let ub = -1;
+  const paso = q => { if (AN !== yo) return; const u = Math.min(1, (q - yo.t0) / dur), w = u * tot; let i = X.findIndex(x => x[1] > w); if (i < 0) i = X.length; const r = i < X.length ? hm(Math.max(a, X[Math.max(0, i - 1)][0] + (i ? Math.min(w - X[i-1][1], 30) : 0))) : hm(z);
+    aro(i / d.tot, i, d.tot, r); const cerca = X.filter(x => Math.abs(x[1] - w) < 6).length; $('esc').style.setProperty('--v', '1.1s'); const bl = Math.floor(u * 45); if (bl !== ub) { ub = bl; $('hs').innerHTML = barras(M, 0, i < X.length ? min(r) : z); }
+    if (u < 1) requestAnimationFrame(paso); else { AN = null; if (!d.vivo) { fiesta(); $('ring').classList.remove('lat'); void $('ring').offsetWidth; $('ring').classList.add('lat'); } pinta(); } };
+  requestAnimationFrame(paso); }
+function fiesta() { if (CAL) return; const c = $('cf'), r = c.getBoundingClientRect(), k = Math.min(2, devicePixelRatio || 1), x = c.getContext('2d'); c.width = r.width * k; c.height = r.height * k; x.scale(k, k); const R = $('ring').getBoundingClientRect(), ox = R.left - r.left + R.width / 2, oy = R.top - r.top + R.height / 2, C = ['#d3142f','#f5c044','#ffffff','#35d984','#ff6b7f'];
+  const P = Array.from({length:110}, (_, i) => { const a = Math.random() * 6.283, v = 130 + Math.random() * 330; return {x:ox, y:oy, vx:Math.cos(a) * v, vy:Math.sin(a) * v - 170, g:Math.random() * 6, w:5 + Math.random() * 6, c:C[i % 5]}; }); const t0 = performance.now(); let u = t0;
+  const f = q => { const dt = Math.min(.04, (q - u) / 1000); u = q; x.clearRect(0, 0, r.width, r.height); const e = (q - t0) / 2200; if (e >= 1) return; x.globalAlpha = Math.min(1, 2.200 * (1 - e)); P.forEach(p => { p.vy += 420 * dt; p.vx *= .985; p.x += p.vx * dt; p.y += p.vy * dt; p.g += 7 * dt; x.save(); x.translate(p.x, p.y); x.rotate(p.g); x.fillStyle = p.c; x.fillRect(-p.w / 2, -p.w / 4, p.w, p.w / 2); x.restore(); }); requestAnimationFrame(f); }; requestAnimationFrame(f); }
+function botones(d) { const b = $('rep'), t = T[L]; b.hidden = CAL || !d || d.M.length < 5; b.lastElementChild.textContent = AN ? t.sal2 : d && d.vivo ? t.rep2 : t.rep; $('ico').setAttribute('d', AN ? 'M0 0l5 6-5 6zM6 0l6 6-6 6z' : 'M2 0l10 6-10 6z'); }
+function pinta() {
+  const t = T[L]; document.documentElement.lang = L; $('tt').textContent = t.t; $('all').textContent = t.full; $('nt').textContent = t.nt; t.h.forEach((x, i) => $('h' + (i + 1)).textContent = x); document.querySelectorAll('#seg button').forEach((b, i) => { b.textContent = t.m[i]; b.classList.toggle('on', b.dataset.m === MT); });
   document.querySelectorAll('#lang button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
-  const V = $('viv'), vt = V.lastElementChild;
-  if (!A) { V.className = 'viv no'; vt.textContent = ERR ? t.err : '…'; return; }
-  const hoy = new Date(ahora()).toISOString().slice(0, 10), s = Math.max(0, (ahora() - ms(A.hora)) / 1000), f = new Date(A.fecha + 'T12:00:00Z').toLocaleDateString(t.loc, {timeZone:'UTC', weekday:'long', day:'numeric', month:'long'});
-  $('up').textContent = f; const H = Object.values(A.horas).filter(Boolean).sort(), ul = H[H.length - 1], es = A.fecha === hoy, vivo = es && s < 720 && !A.fin;
-  V.className = 'viv ' + (A.fin ? 'fin' : vivo ? 'ok' : 'no'); vt.textContent = A.fin ? (ul ? t.fin(ul) : t.lis) : !es ? t.hoy : vivo ? `${t.viv} · ${t.hace(s)}` : t.no(A.hora.slice(11, 16));
-  const p = A.total ? A.hechas / A.total : 0; $('pc').textContent = (p < 1 ? Math.floor(100 * p) : 100) + '%'; $('de').textContent = t.de(n(A.hechas), n(A.total)); $('arc').style.strokeDashoffset = 326.7 * (1 - p); $('arc').style.opacity = p ? 1 : 0;
-  // ritmo: guías de los últimos 30 min con datos; si llevan más de 15 min sin guías no se inventa una hora de término
-  const M = H.map(min), c = min(A.hora.slice(11, 16)), i0 = M.length ? Math.max(M[0], c - 30) : c, nr = M.filter(m => m >= i0).length, rit = nr >= 3 && c - i0 >= 5 ? nr / (c - i0) * 60 : 0, falta = A.total - A.hechas, par = M.length && c - M[M.length - 1] > 15;
-  const prom = A.fin && M.length ? ritmo(M).v : 0; $('sf').hidden = A.fin;
-  $('k').innerHTML = [[t.k[0], n(falta)], [t.k[1], A.fin ? (prom ? n(Math.round(prom)) : '–') : rit && !par ? n(Math.round(rit)) : '–'], [t.k[2], A.fin ? (ul || '–') : vivo && rit && !par ? '~' + hm(Math.ceil((c + falta / rit * 60) / 5) * 5) : '–']].map(([a, b]) => `<div><b>${esc(b)}</b><span>${esc(a)}</span></div>`).join('');
-  $('fr').textContent = A.fin ? t.lis + (A.salidas ? ' ' + t.sal(n(A.salidas)) : '') : !M.length ? t.ini : par ? t.pau(ul) : t.ult(ul);
-  const fila = (nom, r) => `<div class="av ${r[1] === r[2] ? 'ya' : ''}"><p><span>${esc(nom)}</span><b>${n(r[2])} / ${n(r[1])}${r[1] === r[2] ? ' ✓' : ''}</b></p><u><i style="width:${100 * r[2] / (r[1] || 1)}%"></i></u><small>${Math.floor(100 * r[2] / (r[1] || 1))}% · ${esc(t.pz(n(r[4]), n(r[3])))}</small></div>`;
-  $('pl').innerHTML = A.pl.map(r => fila(r[0], r)).join(''); $('ge').innerHTML = A.gente.map(r => fila(t.q[r[0]] || r[0], r)).join('') + `<p class="no" style="font-size:12.5px;margin-top:10px">${esc(t.ex)}</p>`;
-  $('hs').innerHTML = M.length ? barras(M, A.fin ? 0 : c) : `<p class="no">${esc(t.ini)}</p>`;
+  const D = dias(), V = $('viv'), vt = V.lastElementChild; ['sd','sh','sg','sp','sf'].forEach(i => $(i).hidden = !D.length);
+  if (!D.length) { V.className = 'viv no'; vt.textContent = ERR ? t.err : '…'; botones(null); return; }
+  const d = D.find(x => x.f === S) || D[D.length-1], C = D.filter(x => !x.vivo && x.M.length), M = d.M, f = M.length ? hm(M[M.length-1]) : ''; $('up').textContent = fc(d.f, {weekday:'long', day:'numeric', month:'long'});
+  const s = A ? Math.max(0, (ahora() - ms(A.hora)) / 1000) : 1e9, vivo = d.vivo && d.f === hoy() && s < 720; $('main').className = 'w' + (vivo ? ' vivo' : '');
+  V.className = 'viv ' + (!d.vivo ? 'fin' : vivo ? 'ok' : 'no'); vt.textContent = !d.vivo ? (f ? t.fin(f) : t.lis) : d.f !== hoy() ? t.hoy : vivo ? `${t.viv} · ${t.hace(s)}` : t.no(A.hora.slice(11, 16));
+  // ---- números del día
+  let c = 0;
+  if (d.vivo) { c = min(A.hora.slice(11, 16)); const i0 = M.length ? Math.max(M[0], c - 30) : c, nr = M.filter(m => m >= i0).length, rit = nr >= 3 && c - i0 >= 5 ? nr / (c - i0) * 60 : 0, falta = A.total - A.hechas, par = M.length && c - M[M.length-1] > 15;
+    kas([[n(falta), t.k[0]], [vivo && rit && !par ? n(Math.round(rit)) : '–', t.k[1]], [vivo && rit && !par ? '~' + hm(Math.ceil((c + falta / rit * 60) / 5) * 5) : '–', t.k[2]]]); $('fr').textContent = !M.length ? t.ini : par ? t.pau(f) : t.ult(f);
+    if (!AN) { aro(A.total ? A.hechas / A.total : 0, A.hechas, A.total, ''); $('esc').className = 'esc' + (vivo && !par && M.length ? ' mv' : ''); $('esc').style.setProperty('--v', Math.max(1.2, Math.min(5, 260 / (rit || 60))) + 's'); } }
+  else { kas([[hm(M[0] || 0), t.k2[0]], [d.v ? n(Math.round(d.v)) : '–', t.k2[1]], [f, t.k2[2]]]); $('fr').textContent = d.act && A.salidas < A.total ? t.lis : t.sal; if (!AN) { aro(1, d.tot, d.tot, ''); $('esc').className = 'esc fin'; } }
+  botones(d);
+  if (A && A.fecha === d.f) { if (CUAL === A.fecha && HE < A.total && A.hechas >= A.total && !AN) fiesta(); CUAL = A.fecha; HE = A.hechas; }
+  // ---- día por día
+  const mj = C.reduce((a, x) => x.v > (a ? a.v : 0) ? x : a, null), mo = C.reduce((a, x) => x.tot > (a ? a.tot : 0) ? x : a, null), mt = C.reduce((a, x) => !a || x.M[x.M.length-1] < a.M[a.M.length-1] ? x : a, null), rec = {o:mo, r:mj, h:mt}[MT], E = D.filter(x => x.M.length);
+  const h0 = Math.min(...E.map(x => x.M[0])), h1 = Math.max(...E.map(x => x.M[x.M.length-1])), mx = Math.max(1, ...D.map(x => MT === 'o' ? x.tot : x.v)), AL = innerWidth >= 900 ? 158 : 126, co = $('cols'), sc = co.scrollLeft, antes = co.children.length;
+  co.innerHTML = D.map((x, i) => { let b = 0, h = 3, tx = '–'; if (MT === 'h') { if (x.M.length) { b = AL * (x.M[0] - h0) / (h1 - h0 || 1); h = Math.max(4, AL * (x.M[x.M.length-1] - x.M[0]) / (h1 - h0 || 1)); tx = hm(x.M[x.M.length-1]); } } else { const v = MT === 'o' ? x.tot : x.v; h = Math.max(3, AL * v / mx); tx = v ? n(Math.round(v)) : '–'; }
+    return `<button data-d="${esc(x.f)}" class="${x === d ? 'on' : ''} ${x === rec ? 'r' : ''}" aria-pressed="${x === d}" aria-label="${esc(fc(x.f, {day:'numeric', month:'long'}) + ', ' + tx)}"><span class="z"><i style="--n:${i};bottom:${b}px;height:${h}px;${MT === 'h' ? 'border-radius:6px' : ''}"></i><b style="bottom:${b + h + 3}px">${esc(tx)}</b>${x === rec ? MED.replace('<svg', `<svg style="bottom:${b + h + 22}px"`) : ''}</span><small>${esc(fc(x.f, {weekday:'short'}))}<br>${+x.f.slice(8)}</small></button>`; }).join('');
+  if (antes !== D.length) { const o = co.querySelector('.on'); co.scrollLeft = o ? o.offsetLeft - co.offsetLeft - co.clientWidth + o.offsetWidth + 24 : 1e6; } else co.scrollLeft = sc;
+  const mds = [[mj, 0], [mo, 1], [mt, 2]].filter(([x]) => x === d).map(([, i]) => `<span>${MED}${esc(t.me[i])}</span>`).join(''), O = C.filter(x => x !== d), av = k => O.reduce((a, x) => a + k(x), 0) / (O.length || 1), vr = O.filter(x => x.v), vm = vr.reduce((a, x) => a + x.v, 0) / (vr.length || 1), tf = M.length ? M[M.length-1] - av(x => x.M[x.M.length-1]) : 0;
+  $('dice').hidden = !M.length; if (M.length) $('dice').innerHTML = `<div class="med">${d.vivo ? '' : mds}</div>${esc(t.d1(n(M.length), du(M[M.length-1] - M[0])))} ${d.v && vm ? t.d2(d.v, Math.round(100 * (d.v / vm - 1))) : ''} ${!d.vivo && O.length && Math.abs(tf) >= 5 ? t.d3(esc(du(Math.abs(tf))), tf < 0) : ''} ${d.p ? esc(t.d4(du(d.p))) : ''}`;
+  if (!AN) $('hs').innerHTML = M.length ? barras(M, d.vivo ? c : 0) : `<p class="no">${esc(t.ini)}</p>`;
+  // ---- personas, picking lists y pendientes
+  const fila = (nom, r) => `<div class="av ${r[1] === r[2] ? 'ya' : ''}"><p><span>${esc(nom)}</span><b>${n(r[2])} / ${n(r[1])}${r[1] === r[2] ? ' ✓' : ''}</b></p><u><i style="width:${100 * r[2] / (r[1] || 1)}%"></i></u><small>${esc(t.pz(n(r[4]), n(r[3])))}</small></div>`;
+  const G0 = d.act ? null : d.g, gm = G0 && G0.length ? Math.max(...G0.map(x => +x[1])) : 1; $('sg').hidden = !!G0 && !G0.length; $('ge').innerHTML = d.act ? A.gente.map(r => fila(t.q[r[0]] || r[0], r)).join('') : G0.map(([k, v]) => `<div class="av"><p><span>${esc(t.q[k] || k)}</span><b>${esc(t.ord(n(v)))}</b></p><u><i style="width:${100 * v / gm}%"></i></u></div>`).join('');
+  $('sp').hidden = $('sf').hidden = !d.act; if (!d.act) return; $('pl').innerHTML = A.pl.map(r => fila(r[0], r)).join(''); $('sf').hidden = !A.falta.length;
   const G = [...new Set(A.falta.map(r => r[3]))]; if (Q && !G.includes(Q)) Q = '';
   $('gt').innerHTML = G.length > 1 ? [''].concat(G).map(g => `<button data-q="${esc(g)}" class="${g === Q ? 'on' : ''}">${esc(g ? t.q[g] || g : t.todo)}</button>`).join('') : '';
-  const X = A.falta.filter(r => !Q || r[3] === Q).sort((a, b) => (a[1] || '~') < (b[1] || '~') ? -1 : (a[1] || '~') > (b[1] || '~') ? 1 : 0);
-  $('fa').innerHTML = X.map(r => `<div class="f"><b>${esc(r[1] || t.ub)}</b><span>${esc(r[0])}<small>${esc([t.q[r[3]] || r[3], t.tm[r[2]] || ''].filter(Boolean).join(' · '))}</small></span><em>${n(r[4])} ${esc(r[4] === 1 && t.pz1 || t.pzs)}</em></div>`).join('') || `<p class="no">${esc(t.nada)}</p>`; }
-document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.l) { L = b.dataset.l; try { localStorage.setItem('kpi-surtido-lang', L); } catch (x) {} } else if (b.dataset.q !== undefined) Q = b.dataset.q; else if (b.dataset.d) AB = AB === b.dataset.d ? '' : b.dataset.d; else if (b.id === 'mas') TODO = !TODO; pinta(); });
+  $('fa').innerHTML = A.falta.filter(r => !Q || r[3] === Q).sort((a, b) => (a[1] || '~') < (b[1] || '~') ? -1 : (a[1] || '~') > (b[1] || '~') ? 1 : 0).map(r => `<div class="f"><b>${esc(r[1] || t.ub)}</b><span>${esc(r[0])}<small>${esc([t.q[r[3]] || r[3], t.tm[r[2]] || ''].filter(Boolean).join(' · '))}</small></span><em>${n(r[4])} ${esc(t.pzs(r[4]))}</em></div>`).join(''); }
+function kas(X) { $('k').innerHTML = X.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join(''); }
+const elegido = () => { const D = dias(); return D.find(x => x.f === S) || D[D.length-1]; };
+document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; $('cols').classList.add('quieto');
+  if (d.l) { L = d.l; try { localStorage.setItem('kpi-surtido-lang', L); } catch (x) {} } else if (d.q !== undefined) Q = d.q; else if (d.m) { MT = d.m; $('cols').classList.remove('quieto'); }
+  else if (d.d) { AN = null; S = d.d; pinta(); repite(elegido()); return; } else if (b.id === 'rep') { if (AN) AN = null; else { repite(elegido()); return; } } pinta(); });
+// al terminar de cargar los dos datos, la primera vez se repite el día
+let LA = false, LD = false; function primera() { if (VI || !LA || !LD) return; VI = true; const d = elegido(); if (d && !document.hidden) repite(d); setTimeout(() => $('cols').classList.add('quieto'), 1500); }
 const R1 = 'https://api.github.com/repos/arthilor-dev/waytan-daily/contents/avance.json?ref=vivo', R2 = 'https://raw.githubusercontent.com/arthilor-dev/waytan-daily/vivo/avance.json';
 async function baja(u, o) { const r = await fetch(u, {cache:'no-store', ...o}); if (!r.ok) throw 0; const d = await r.json(); if (!d || !d.hora || !d.pl) throw 0; if (!A || d.hora > A.hora) A = d; }
 // la API de GitHub da el dato al instante pero permite 60 consultas por hora por red: se usa cada 2 min y entre medio la copia rápida
-async function mira() { let ok = false; if (Date.now() - API > 110e3) { API = Date.now(); try { await baja(R1, {headers:{Accept:'application/vnd.github.raw+json'}}); ok = true; } catch (e) {} } if (!ok) try { await baja(R2 + '?t=' + Math.floor(Date.now() / 6e4)); ok = true; } catch (e) {} ERR = !ok; pinta(); }
-document.addEventListener('visibilitychange', () => { if (!document.hidden) mira(); }); setInterval(() => { if (!document.hidden) mira(); }, 60000); setInterval(pinta, 20000);
-async function trae() { try { const r = await fetch('data/empaque.csv?t=' + Date.now(), {cache:'no-store'}); if (!r.ok) return; const x = (await r.text()).trim().split(/\r?\n/).slice(1).map(l => l.split(',')); DS = x.map(([fecha, ordenes, minutos, gente]) => ({fecha, minutos, gente:gente || ''})); pinta(); } catch (e) {} }
-document.addEventListener('visibilitychange', () => { if (!document.hidden) trae(); }); setInterval(trae, 6e5);
+async function mira() { let ok = false; if (Date.now() - API > 110e3) { API = Date.now(); try { await baja(R1, {headers:{Accept:'application/vnd.github.raw+json'}}); ok = true; } catch (e) {} } if (!ok) try { await baja(R2 + '?t=' + Math.floor(Date.now() / 6e4)); ok = true; } catch (e) {} ERR = !ok; LA = true; pinta(); primera(); }
+async function trae() { try { const r = await fetch('data/empaque.csv?t=' + Date.now(), {cache:'no-store'}); if (r.ok) DS = (await r.text()).trim().split(/\r?\n/).slice(1).map(l => l.split(',')).map(([f, , m, g]) => ({f, M:m.split(' ').map(Number), g:g ? g.split('|').map(y => y.split(':')) : []})); } catch (e) {} LD = true; pinta(); primera(); }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { mira(); trae(); } }); setInterval(() => { if (!document.hidden) mira(); }, 60000); setInterval(() => { if (!AN) pinta(); }, 20000); setInterval(trae, 6e5);
 pinta(); mira(); trae();
 </script>
 </body>
