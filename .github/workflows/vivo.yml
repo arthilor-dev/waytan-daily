@@ -2,7 +2,7 @@ name: Avance en vivo
 on:
   push:                      # arranca solo cuando el robot publica el surtido del día
     branches: [main]
-    paths: ['data/ordenes.csv', 'data/canceladas.csv', 'tools/vivo.py']
+    paths: ['data/ordenes.csv', 'data/revision.csv', 'data/canceladas.csv', 'tools/vivo.py']
   workflow_dispatch:
 permissions:
   contents: write

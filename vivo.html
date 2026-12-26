@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>万泰云仓 · En vivo</title>
+<meta name="theme-color" content="#0f2357">
+<meta name="apple-mobile-web-app-title" content="En vivo">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f9;color:#14224a;font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;font-size:16px;line-height:1.4;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid #5b93ea;outline-offset:2px}
+.w{max-width:640px;margin:0 auto;padding-inline:16px}
+header{background:#0f2357;color:#fff;border-bottom:3px solid #c8102e;padding:calc(10px + env(safe-area-inset-top)) 0 22px}
+.top{display:flex;align-items:center;gap:10px}
+.top img{height:40px;background:#fff;border-radius:6px;padding:2px}
+.top p{margin:0;flex:1;min-width:0;font-weight:700}.top small{display:block;font-weight:400;font-size:12px;color:#c9d5f0}
+.lang{display:flex;border:1px solid rgba(255,255,255,.35)}
+.lang button{background:none;border:0;color:#dbe4f7;min-width:42px;min-height:40px;font-size:13px}
+.lang button.on{background:#fff;color:#0f2357;font-weight:700}
+.lab{text-align:center;color:#c9d5f0;margin:0}
+main{padding:16px 0 calc(28px + env(safe-area-inset-bottom))}
+section{background:#fff;border:1px solid #e3e7ef;border-radius:10px;padding:16px;margin-bottom:12px}
+h2{font-size:16px;margin:0 0 12px;padding-left:10px;border-left:3px solid #c8102e}
+.all{display:block;text-align:center;padding:14px;color:#1f55b0}
+.viv{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 0;font-size:14px;color:#dbe4f7}
+.viv i{width:10px;height:10px;border-radius:50%;background:#3ddc84;flex:none}.viv.ok i{animation:pu 1.6s ease-out infinite}.viv.no i{background:#ffb020}.viv.fin i{background:#9fb2da}
+@keyframes pu{0%{box-shadow:0 0 0 0 rgba(61,220,132,.65)}100%{box-shadow:0 0 0 12px rgba(61,220,132,0)}}
+.ring{position:relative;width:min(230px,62vw);margin:12px auto 4px}.ring svg{display:block;width:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:11}.ring .a{stroke:rgba(255,255,255,.14)}.ring .b{stroke:#3ddc84;stroke-linecap:round;transition:stroke-dashoffset 1s ease}
+.ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring b{font-size:clamp(44px,14vw,56px);line-height:1;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em}.ring span{font-size:14px;color:#c9d5f0;margin-top:4px}
+.k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;text-align:center}.k div{background:rgba(255,255,255,.09);border-radius:10px;padding:10px 4px}.k b{display:block;font-size:22px;font-variant-numeric:tabular-nums;line-height:1.2}.k span{font-size:12px;color:#c9d5f0}
+.fr{margin:14px 0 0;text-align:center;font-size:15px;min-height:1.4em}
+.av{padding:9px 0}.av+.av{border-top:1px solid #edf0f5}.av p{display:flex;justify-content:space-between;gap:10px;margin:0 0 6px;font-size:15px}.av p b{font-variant-numeric:tabular-nums;white-space:nowrap}.av small{display:block;color:#5d6985;font-size:12.5px;margin-top:5px}
+.av u{display:block;height:14px;background:#e8ecf4;border-radius:7px;overflow:hidden;text-decoration:none}.av u i{display:block;height:100%;border-radius:7px;background:#2f6fd6;transition:width 1s ease}.av.ya u i{background:#1f9d57}
+.hs{display:flex;align-items:flex-end;gap:3px;height:130px}.hs div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:11px;font-variant-numeric:tabular-nums}.hs i{width:100%;max-width:40px;background:#a9bddf;border-radius:3px 3px 0 0;margin:2px 0 5px}.hs .on i{background:#c8102e}.hs span{color:#5d6985;font-size:10.5px;height:14px;white-space:nowrap}
+.gt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.gt button{min-height:40px;padding:0 14px;border:1px solid #cfd6e4;border-radius:99px;background:#fff;font-size:14px}.gt button.on{background:#0f2357;border-color:#0f2357;color:#fff;font-weight:700}
+.f{display:grid;grid-template-columns:4.6em 1fr auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #edf0f5;font-size:14.5px}.f>b{color:#0f2357}.f span{overflow-wrap:anywhere}.f span small{display:block;color:#5d6985;font-size:12px}.f em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
+.no{color:#5d6985;margin:0}
+@media(min-width:900px){.w{max-width:1080px}main{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}main section{margin:0}main .all,main .an{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <div class="top"><img src="logo-pedidos.png" alt="万泰云仓"><p><span id="tt"></span><small id="up"></small></p><div class="lang" id="lang"><button data-l="es">ES</button><button data-l="en">EN</button><button data-l="zh">中文</button></div></div>
+  <div class="viv" id="viv" role="status"><i></i><span></span></div>
+  <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="a" cx="60" cy="60" r="52"/><circle class="b" id="arc" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg><div><b id="pc">–</b><span id="de"></span></div></div>
+  <div class="k" id="k"></div>
+  <p class="fr" id="fr"></p>
+</div></header>
+<main class="w">
+  <section><h2 id="h1"></h2><div id="pl"></div></section>
+  <section><h2 id="h2"></h2><div id="ge"></div></section>
+  <section class="an"><h2 id="h3"></h2><div class="hs" id="hs"></div></section>
+  <section class="an"><h2 id="h4"></h2><div class="gt" id="gt"></div><div id="fa"></div></section>
+  <a class="all" href="./" id="all"></a>
+</main>
+<script>
+const T = {
+ es:{loc:'es-MX', t:'Avance en vivo', viv:'En vivo', hace:s=>s < 90 ? 'hace un momento' : `hace ${Math.round(s/60)} min`, no:h=>`Sin datos nuevos desde las ${h}`, fin:h=>`Terminado a las ${h}`, de:(a,b)=>`${a} de ${b} órdenes`, k:['Faltan','Por hora','Terminan'], pau:h=>`Última guía a las ${h}. Sin guías nuevas desde entonces.`, ini:'Todavía no se etiqueta ninguna orden.', ult:h=>`Última guía: ${h}`, lis:'Todas las órdenes están etiquetadas.', sal:n=>`${n} ya con salida.`, h:['Por picking list','Por persona','Guías cada 10 minutos','Falta por etiquetar'], pz:(a,b)=>`${a} de ${b} piezas`, todo:'Todos', ub:'sin ubic.', pzs:'pzs', pz1:'pz', nada:'Nada pendiente.', hoy:'Hoy no hay surtido en curso.', err:'No se pudo cargar el avance. Revisa tu conexión.', full:'Ver tablero completo', q:{Encargado:'Encargado'}, ex:'Una orden cuenta como hecha cuando se imprime su guía en el WMS.', tm:{CHICO:'chico',MEDIANO:'mediano',GRANDE:'grande'}},
+ en:{loc:'en-US', t:'Live progress', viv:'Live', hace:s=>s < 90 ? 'just now' : `${Math.round(s/60)} min ago`, no:h=>`No new data since ${h}`, fin:h=>`Finished at ${h}`, de:(a,b)=>`${a} of ${b} orders`, k:['Left','Per hour','Done by'], pau:h=>`Last label at ${h}. No new labels since then.`, ini:'No orders labeled yet.', ult:h=>`Last label: ${h}`, lis:'All orders are labeled.', sal:n=>`${n} already shipped.`, h:['By picking list','By person','Labels every 10 minutes','Still to label'], pz:(a,b)=>`${a} of ${b} units`, todo:'All', ub:'no loc.', pzs:'units', pz1:'unit', nada:'Nothing left.', hoy:'No picking in progress today.', err:'Could not load the progress. Check your connection.', full:'Open full dashboard', q:{Encargado:'Supervisor'}, ex:'An order counts as done when its label is printed in the WMS.', tm:{CHICO:'small',MEDIANO:'medium',GRANDE:'large'}},
+ zh:{loc:'zh-CN', t:'拣货实时进度', viv:'实时', hace:s=>s < 90 ? '刚刚更新' : `${Math.round(s/60)}分钟前`, no:h=>`${h} 之后没有新数据`, fin:h=>`${h} 已完成`, de:(a,b)=>`已完成 ${a} / ${b} 单`, k:['剩余','每小时','预计完成'], pau:h=>`最后一张面单 ${h}，之后没有新面单。`, ini:'还没有订单打印面单。', ult:h=>`最后一张面单：${h}`, lis:'所有订单已贴单。', sal:n=>`其中 ${n} 单已出库。`, h:['按拣货单','按人员','每10分钟面单数','待贴单'], pz:(a,b)=>`${a} / ${b} 件`, todo:'全部', ub:'无库位', pzs:'件', nada:'没有待处理。', hoy:'今天没有进行中的拣货。', err:'进度加载失败，请检查网络。', full:'查看完整看板', q:{Encargado:'主管'}, ex:'在WMS中打印面单后，订单计为完成。', tm:{CHICO:'小件',MEDIANO:'中件',GRANDE:'大件'}}};
+const $ = i => document.getElementById(i), esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let L = 'zh', A = null, Q = '', ERR = false, API = 0;
+try { L = localStorage.getItem('kpi-surtido-lang') || 'zh'; } catch (e) {} if (!T[L]) L = 'zh';
+const ahora = () => Date.now() - 6 * 36e5, ms = h => Date.parse(h.replace(' ', 'T') + 'Z'), min = h => +h.slice(0, 2) * 60 + +h.slice(3, 5), hm = m => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(Math.round(m) % 60).padStart(2, '0')}`;
+function pinta() {
+  const t = T[L], n = v => Number(v).toLocaleString(t.loc); document.documentElement.lang = L; $('tt').textContent = t.t; $('all').textContent = t.full; t.h.forEach((x, i) => $('h' + (i + 1)).textContent = x);
+  document.querySelectorAll('#lang button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
+  const V = $('viv'), vt = V.lastElementChild;
+  if (!A) { V.className = 'viv no'; vt.textContent = ERR ? t.err : '…'; return; }
+  const hoy = new Date(ahora()).toISOString().slice(0, 10), s = Math.max(0, (ahora() - ms(A.hora)) / 1000), f = new Date(A.fecha + 'T12:00:00Z').toLocaleDateString(t.loc, {timeZone:'UTC', weekday:'long', day:'numeric', month:'long'});
+  $('up').textContent = f; const H = Object.values(A.horas).filter(Boolean).sort(), ul = H[H.length - 1], es = A.fecha === hoy, vivo = es && s < 720 && !A.fin;
+  V.className = 'viv ' + (A.fin ? 'fin' : vivo ? 'ok' : 'no'); vt.textContent = A.fin ? (ul ? t.fin(ul) : t.lis) : !es ? t.hoy : vivo ? `${t.viv} · ${t.hace(s)}` : t.no(A.hora.slice(11, 16));
+  const p = A.total ? A.hechas / A.total : 0; $('pc').textContent = (p < 1 ? Math.floor(100 * p) : 100) + '%'; $('de').textContent = t.de(n(A.hechas), n(A.total)); $('arc').style.strokeDashoffset = 326.7 * (1 - p); $('arc').style.opacity = p ? 1 : 0;
+  // ritmo: guías de los últimos 30 min con datos; si llevan más de 15 min sin guías no se inventa una hora de término
+  const M = H.map(min), c = min(A.hora.slice(11, 16)), i0 = M.length ? Math.max(M[0], c - 30) : c, nr = M.filter(m => m >= i0).length, rit = nr >= 3 && c - i0 >= 5 ? nr / (c - i0) * 60 : 0, falta = A.total - A.hechas, par = M.length && c - M[M.length - 1] > 15;
+  const prom = A.fin && M.length > 1 && M[M.length-1] > M[0] ? M.length / (M[M.length-1] - M[0]) * 60 : 0;
+  $('k').innerHTML = [[t.k[0], n(falta)], [t.k[1], A.fin ? (prom ? n(Math.round(prom)) : '–') : rit && !par ? n(Math.round(rit)) : '–'], [t.k[2], A.fin ? (ul || '–') : vivo && rit && !par ? '~' + hm(Math.ceil((c + falta / rit * 60) / 5) * 5) : '–']].map(([a, b]) => `<div><b>${esc(b)}</b><span>${esc(a)}</span></div>`).join('');
+  $('fr').textContent = A.fin ? t.lis + (A.salidas ? ' ' + t.sal(n(A.salidas)) : '') : !M.length ? t.ini : par ? t.pau(ul) : t.ult(ul);
+  const fila = (nom, r) => `<div class="av ${r[1] === r[2] ? 'ya' : ''}"><p><span>${esc(nom)}</span><b>${n(r[2])} / ${n(r[1])}${r[1] === r[2] ? ' ✓' : ''}</b></p><u><i style="width:${100 * r[2] / (r[1] || 1)}%"></i></u><small>${Math.floor(100 * r[2] / (r[1] || 1))}% · ${esc(t.pz(n(r[4]), n(r[3])))}</small></div>`;
+  $('pl').innerHTML = A.pl.map(r => fila(r[0], r)).join(''); $('ge').innerHTML = A.gente.map(r => fila(t.q[r[0]] || r[0], r)).join('') + `<p class="no" style="font-size:12.5px;margin-top:10px">${esc(t.ex)}</p>`;
+  if (M.length) { const a = Math.floor(M[0] / 10), z = Math.max(a, Math.floor((A.fin ? M[M.length - 1] : c) / 10)), B = []; for (let x = Math.max(a, z - 23); x <= z; x++) B.push([x, M.filter(m => Math.floor(m / 10) === x).length]); const mx = Math.max(1, ...B.map(b => b[1])), paso = Math.ceil(B.length / 6);
+    $('hs').innerHTML = B.map(([x, v], i) => `<div class="${x === z && !A.fin ? 'on' : ''}">${v || ''}<i style="height:${v ? Math.max(3, Math.round(88 * v / mx)) : 1}px"></i><span>${(B.length - 1 - i) % paso === 0 ? hm(x * 10) : ''}</span></div>`).join(''); } else $('hs').innerHTML = `<p class="no">${esc(t.ini)}</p>`;
+  const G = [...new Set(A.falta.map(r => r[3]))]; if (Q && !G.includes(Q)) Q = '';
+  $('gt').innerHTML = G.length > 1 ? [''].concat(G).map(g => `<button data-q="${esc(g)}" class="${g === Q ? 'on' : ''}">${esc(g ? t.q[g] || g : t.todo)}</button>`).join('') : '';
+  const X = A.falta.filter(r => !Q || r[3] === Q).sort((a, b) => (a[1] || '~') < (b[1] || '~') ? -1 : (a[1] || '~') > (b[1] || '~') ? 1 : 0);
+  $('fa').innerHTML = X.map(r => `<div class="f"><b>${esc(r[1] || t.ub)}</b><span>${esc(r[0])}<small>${esc([t.q[r[3]] || r[3], t.tm[r[2]] || ''].filter(Boolean).join(' · '))}</small></span><em>${n(r[4])} ${esc(r[4] === 1 && t.pz1 || t.pzs)}</em></div>`).join('') || `<p class="no">${esc(t.nada)}</p>`; }
+document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.l) { L = b.dataset.l; try { localStorage.setItem('kpi-surtido-lang', L); } catch (x) {} } else if (b.dataset.q !== undefined) Q = b.dataset.q; pinta(); });
+const R1 = 'https://api.github.com/repos/arthilor-dev/waytan-daily/contents/avance.json?ref=vivo', R2 = 'https://raw.githubusercontent.com/arthilor-dev/waytan-daily/vivo/avance.json';
+async function baja(u, o) { const r = await fetch(u, {cache:'no-store', ...o}); if (!r.ok) throw 0; const d = await r.json(); if (!d || !d.hora || !d.pl) throw 0; if (!A || d.hora > A.hora) A = d; }
+// la API de GitHub da el dato al instante pero permite 60 consultas por hora por red: se usa cada 2 min y entre medio la copia rápida
+async function mira() { let ok = false; if (Date.now() - API > 110e3) { API = Date.now(); try { await baja(R1, {headers:{Accept:'application/vnd.github.raw+json'}}); ok = true; } catch (e) {} } if (!ok) try { await baja(R2 + '?t=' + Math.floor(Date.now() / 6e4)); ok = true; } catch (e) {} ERR = !ok; pinta(); }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) mira(); }); setInterval(() => { if (!document.hidden) mira(); }, 60000); setInterval(pinta, 20000);
+pinta(); mira();
+</script>
+</body>
+</html>
