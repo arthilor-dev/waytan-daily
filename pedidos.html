@@ -59,6 +59,7 @@ h2{font-size:16px;margin:0 0 12px;padding-left:10px;border-left:3px solid #c8102
   <section><h2 id="h1"></h2><div class="bars" id="bars"></div></section>
   <section><h2 id="h2"></h2><div id="cli"></div></section>
   <section><h2 id="h3"></h2><div id="paq"></div></section>
+  <a class="all" href="vivo.html" id="viv"></a>
   <a class="all" href="./" id="all"></a>
 </main>
 <script>
@@ -85,7 +86,7 @@ function lista(id, X, campo) { const m = {}; X.forEach(x => { const k = x[campo]
   $(id).innerHTML = e.map(([k, v]) => `<div class="r"><span>${esc(k)}</span><u><i style="width:${100 * v / mx}%"></i></u><b>${v.toLocaleString(T[L].loc)}</b></div>`).join('') || '0'; }
 function pinta() {
   const t = T[L], n = v => v.toLocaleString(t.loc), pi = 'dsm'.indexOf(P); document.documentElement.lang = L;
-  $('tt').textContent = t.t; $('lab').textContent = t.lab; $('all').textContent = t.full; $('h2').textContent = t.c; $('h3').textContent = t.q; $('h1').textContent = t.h[pi];
+  $('tt').textContent = t.t; $('lab').textContent = t.lab; $('all').textContent = t.full; $('viv').textContent = {es:'Ver avance en vivo', en:'Open live progress', zh:'查看拣货实时进度'}[L]; $('h2').textContent = t.c; $('h3').textContent = t.q; $('h1').textContent = t.h[pi];
   $('ant').setAttribute('aria-label', t.ant); $('sig').setAttribute('aria-label', t.sig);
   document.querySelectorAll('#lang button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
   document.querySelectorAll('#per button').forEach((b, i) => { b.textContent = t.p[i]; b.classList.toggle('on', b.dataset.p === P); });
