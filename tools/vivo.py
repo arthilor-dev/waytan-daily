@@ -12,6 +12,20 @@ def ordenes(codes):
         for o in j.get('data') or []: out[o['order_code']] = o
     if len(out) < len(codes): raise RuntimeError(f'llegaron {len(out)} de {len(codes)}')
     return out
+def agregadas(F, ya):
+    """Pedidos con picking list de hoy que se anexaron después de armar el surtido. El código PL trae la fecha de China: la de hoy o la de mañana."""
+    d = dt.date.fromisoformat(F); PLs = {(d + dt.timedelta(days=i)).strftime('%y%m%d') for i in (0, 1)}; L, p = [], 1
+    while True:
+        b = json.dumps({'service': 'getOrderList', 'user_token': os.environ['WMS_TOKEN'].strip(), 'page': p, 'pageSize': 500, 'createTimeFrom': f'{d - dt.timedelta(days=15)} 00:00:00', 'createTimeTo': f'{d + dt.timedelta(days=2)} 23:59:59'}).encode()
+        with urllib.request.urlopen(urllib.request.Request(URL, data=b, headers={'Content-Type': 'application/json'}), timeout=60) as f: j = json.loads(f.read().decode('utf-8', 'replace'))
+        if j.get('ask') != 'Success': raise RuntimeError('el WMS no contestó bien')
+        x = j.get('data') or []; L += x; p += 1
+        if not x or len(L) >= int(j.get('totalCount') or 0): break
+    return sorted({o['order_code'] for o in L if o['order_code'] not in ya and not o['order_code'].upper().startswith('TEST') and str(o['order_status']) in ('4', '5', '6', '7', '8')
+                   and str(o.get('intercept_status') or '0') in ('0', '') and (m := re.match(r'PL\d(\d{6})', str(o.get('picking_code') or ''))) and m[1] in PLs})
+def fila(o, tam, quien):
+    it = [(x['product_barcode'], int(float(x['op_quantity']))) for x in o.get('order_product') or []]; n = sum(q for _, q in it)
+    return dict(orden=o['order_code'], picking_list=o['picking_code'], piezas=n, cliente=o['customer_code'], skus=', '.join(f'{s}×{q}' for s, q in it), surtidor=quien.get(tam.get(it[0][0]) or '-', 'Agregados') if n == 1 else 'Encargado')
 def sh(*a, cwd=None): return subprocess.run(a, cwd=cwd, capture_output=True, text=True)
 URLG = f"https://x-access-token:{os.environ.get('GITHUB_TOKEN','')}@github.com/{os.environ.get('GITHUB_REPOSITORY','')}.git"
 def publica(d):
@@ -31,9 +45,21 @@ def main():
     F = max(x['fecha'] for x in O); O = [x for x in O if x['fecha'] == F]; can = {x['orden'] for x in lee('canceladas')}; O = [x for x in O if x['orden'] not in can]
     if F != mx().strftime('%Y-%m-%d'): return print('sin surtido de hoy')
     ub = {x['sku']: x['ubicacion'] for x in lee('skus') if x['fecha'] == F}; tam = {x['sku']: x['tamano'] for x in lee('skus') if x['fecha'] == F}
+    ya = {x['orden'] for f in ('ordenes', 'despachos') for x in lee(f)} | can; TT = {x['sku']: x['tamano'] for x in lee('skus')}; UU = {x['sku']: x['ubicacion'] for x in lee('skus')}; tb = 0
+    Q_ = collections.defaultdict(collections.Counter)
+    for x in O:
+        if x['piezas'] == '1': Q_[tam.get(x['skus'].rsplit('×', 1)[0], '')][x['surtidor']] += 1
+    quien = {k: c.most_common(1)[0][0] for k, c in Q_.items() if k}
     A = anterior(); H = A.get('horas', {}) if A.get('fecha') == F else {}; fallas = 0; ult = None; tp = 0
     while True:
-        try: W = ordenes([x['orden'] for x in O]); fallas = 0
+        try:
+            if time.time() - tb > 110:   # ¿se anexaron pedidos?
+                nv = agregadas(F, ya); tb = time.time()
+                if nv:
+                    N = [fila(o, TT, quien) for o in ordenes(nv).values()]; O += N; ya |= set(nv); print(mx().strftime('%H:%M'), 'pedidos anexados:', len(nv), flush=True)
+                    for x in N:
+                        for s, _ in re.findall(r'(\S+)×(\d+)', x['skus']): tam.setdefault(s, TT.get(s, '')); ub.setdefault(s, UU.get(s, ''))
+            W = ordenes([x['orden'] for x in O]); fallas = 0
         except Exception as e:
             fallas += 1; print(mx().strftime('%H:%M'), 'consulta fallida', fallas, flush=True)
             if fallas >= 15: sys.exit('El WMS no contesta')
@@ -65,7 +91,6 @@ def main():
                 if c != ult: print(mx().strftime('%H:%M'), f"{d['hechas']}/{d['total']}", flush=True)
                 ult = c; tp = time.time()
             else: print('no se pudo publicar', flush=True)
-        if fin: return print('terminado')
         if mx().hour >= 21: return print('fin del día')
         if time.time() - T0 > LIMITE: open(os.environ['GITHUB_OUTPUT'], 'a').write('seguir=1\n'); return print('relevo')
         time.sleep(CADA)
