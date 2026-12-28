@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>万泰云仓</title><link rel="icon" href="icon-192.png">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#e7e4df;color:#14110f;font:18px/1.6 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}</style></head><body><p id="m">正在打开…<br>Abriendo…</p>
+<script>
+(async () => {
+  const no = t => document.getElementById('m').innerHTML = t, b = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+  const [id, k] = location.hash.slice(1).split('.');
+  if (!/^[0-9a-f]{10}$/.test(id || '') || !k) return no('链接不完整，请使用完整链接。<br>La liga está incompleta.');
+  let r; try { r = await fetch('r/' + id + '.bin?' + Date.now()) } catch { return no('网络错误，请刷新。<br>Sin conexión: recarga la página.') }
+  if (!r.ok) return no('链接已失效。<br>Esta liga ya no sirve.');
+  let h; try { const z = new Uint8Array(await r.arrayBuffer()); h = new TextDecoder().decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: z.slice(0, 12)}, await crypto.subtle.importKey('raw', b(k), 'AES-GCM', false, ['decrypt']), z.slice(12))) } catch { return no('链接不正确。<br>La liga no es correcta.') }
+  document.open(); document.write(h); document.close();
+})();
+addEventListener('hashchange', () => location.reload());
+</script></body></html>
