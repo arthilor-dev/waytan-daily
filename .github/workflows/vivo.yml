@@ -4,6 +4,10 @@ on:
     branches: [main]
     paths: ['data/ordenes.csv', 'data/revision.csv', 'data/canceladas.csv', 'tools/vivo.py']
   workflow_dispatch:
+    inputs:
+      prueba:
+        description: '1 = publicar cada 30 s durante 8 minutos aunque ya haya terminado'
+        required: false
 permissions:
   contents: write
   actions: write
@@ -20,6 +24,7 @@ jobs:
         env:
           WMS_TOKEN: ${{ secrets.WMS_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
+          PRUEBA: ${{ inputs.prueba }}
         run: python3 tools/vivo.py
       - if: steps.v.outputs.seguir == '1'
         env:

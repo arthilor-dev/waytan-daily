@@ -1,7 +1,7 @@
 """Avance en vivo de las picking lists. Solo consulta el WMS (getOrderList) y publica conteos en la rama 'vivo'.
 El registro de este repositorio es público: aquí solo se imprimen cantidades."""
 import os, sys, json, csv, time, subprocess, tempfile, urllib.request, datetime as dt, collections, re
-URL = 'https://wt.wms.yunwms.com/default/svc-for-api/web-service'; CADA = 60; LIMITE = 5.4 * 3600; T0 = time.time()
+URL = 'https://wt.wms.yunwms.com/default/svc-for-api/web-service'; CADA = 30; LIMITE = 5.4 * 3600; T0 = time.time()
 def mx(): return dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) - dt.timedelta(hours=6)
 def ordenes(codes):
     out = {}
@@ -28,9 +28,14 @@ def fila(o, tam, quien):
     return dict(orden=o['order_code'], picking_list=o['picking_code'], piezas=n, cliente=o['customer_code'], skus=', '.join(f'{s}×{q}' for s, q in it), surtidor=quien.get(tam.get(it[0][0]) or '-', 'Agregados') if n == 1 else 'Encargado')
 def sh(*a, cwd=None): return subprocess.run(a, cwd=cwd, capture_output=True, text=True)
 URLG = f"https://x-access-token:{os.environ.get('GITHUB_TOKEN','')}@github.com/{os.environ.get('GITHUB_REPOSITORY','')}.git"
-def publica(d):
+TR = {}   # copias por tramo de 30 s (v/<tramo>.json): cada una tiene su propia dirección, así la copia guardada de GitHub nunca sale atrasada
+def espera(): time.sleep(max(1, CADA - time.time() % CADA))
+def publica(d, tramo=None):
+    if tramo: TR[tramo] = d; [TR.pop(k) for k in sorted(TR)[:-10]]
     with tempfile.TemporaryDirectory() as t:
         json.dump(d, open(f'{t}/avance.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+        os.mkdir(f'{t}/v')
+        for k, v in TR.items(): json.dump(v, open(f'{t}/v/{k}.json', 'w'), ensure_ascii=False, separators=(',', ':'))
         sh('git', 'init', '-qb', 'vivo', cwd=t); sh('git', 'add', '-A', cwd=t)
         sh('git', '-c', 'user.name=robot-wantai', '-c', 'user.email=robot@users.noreply.github.com', 'commit', '-qm', 'Avance en vivo', cwd=t)
         r = sh('git', 'push', '-qf', URLG, 'vivo', cwd=t); return r.returncode == 0
@@ -51,7 +56,9 @@ def main():
         if x['piezas'] == '1': Q_[tam.get(x['skus'].rsplit('×', 1)[0], '')][x['surtidor']] += 1
     quien = {k: c.most_common(1)[0][0] for k, c in Q_.items() if k}
     A = anterior(); H = A.get('horas', {}) if A.get('fecha') == F else {}; fallas = 0; ult = None; tp = 0
+    prueba = time.time() + 480 if os.environ.get('PRUEBA') == '1' else 0
     while True:
+        tramo = int(time.time() // CADA)
         try:
             if time.time() - tb > 110:   # ¿se anexaron pedidos?
                 nv = agregadas(F, ya); tb = time.time()
@@ -62,8 +69,8 @@ def main():
             W = ordenes([x['orden'] for x in O]); fallas = 0
         except Exception as e:
             fallas += 1; print(mx().strftime('%H:%M'), 'consulta fallida', fallas, flush=True)
-            if fallas >= 15: sys.exit('El WMS no contesta')
-            time.sleep(CADA); continue
+            if fallas >= 30: sys.exit('El WMS no contesta')
+            espera(); continue
         B = []
         for x in O:
             o = W[x['orden']]; s = str(o['order_status']); inter = str(o.get('intercept_status') or '0') not in ('0', '') and s != '8'
@@ -74,24 +81,30 @@ def main():
                 H[x['orden']] = h.strftime('%H:%M') if e == 'e' and h.strftime('%Y-%m-%d') == F else ''
             B.append((x, e))
         B = [(x, e) for x, e in B if e != 'x']; hecho = lambda e: e in 'de'
-        def g(k): 
+        def g(k, B):
             r = {}
             for x, e in B:
                 q = r.setdefault(x[k], [0, 0, 0, 0]); n = int(x['piezas']); q[0] += 1; q[1] += hecho(e); q[2] += n; q[3] += n * hecho(e)
             return [[a, *v] for a, v in sorted(r.items())]
-        P = collections.defaultdict(lambda: [0, 0, ''])
-        for x, e in B:
-            if not hecho(e):
-                for s, n in re.findall(r'(\S+)×(\d+)', x['skus']): P[(s, x['surtidor'])][0] += int(n); P[(s, x['surtidor'])][1] += 1
-        d = dict(fecha=F, total=len(B), hechas=sum(hecho(e) for _, e in B), salidas=sum(e == 'd' for _, e in B), piezas=sum(int(x['piezas']) for x, _ in B), piezas_hechas=sum(int(x['piezas']) for x, e in B if hecho(e)),
-                 pl=g('picking_list'), gente=g('surtidor'), cliente=g('cliente'), falta=sorted([[s, ub.get(s, ''), tam.get(s, ''), q, n, w] for (s, q), (n, w, _) in P.items()], key=lambda r: (r[3], r[1], r[0])), horas=H)
+        def cuenta(B):
+            P = collections.defaultdict(lambda: [0, 0, ''])
+            for x, e in B:
+                if not hecho(e):
+                    for s, n in re.findall(r'(\S+)×(\d+)', x['skus']): P[(s, x['surtidor'])][0] += int(n); P[(s, x['surtidor'])][1] += 1
+            return dict(total=len(B), hechas=sum(hecho(e) for _, e in B), salidas=sum(e == 'd' for _, e in B), piezas=sum(int(x['piezas']) for x, _ in B), piezas_hechas=sum(int(x['piezas']) for x, e in B if hecho(e)),
+                 pl=g('picking_list', B), gente=g('surtidor', B), cliente=g('cliente', B), falta=sorted([[s, ub.get(s, ''), tam.get(s, ''), q, n, w] for (s, q), (n, w, _) in P.items()], key=lambda r: (r[3], r[1], r[0])))
+        # tamaño de cada orden: las de una pieza por su producto; las de varias van aparte como MULTIPLE
+        T_ = lambda x: 'MULTIPLE' if int(x['piezas']) != 1 else tam.get(x['skus'].rsplit('×', 1)[0], '') or TT.get(x['skus'].rsplit('×', 1)[0], '')
+        gr = collections.defaultdict(list); [gr[T_(x)].append((x, e)) for x, e in B]
+        d = dict(fecha=F, **cuenta(B), horas=H, tam={k: dict(cuenta(gr[k]), ord=[x['orden'] for x, _ in gr[k]]) for k in ('CHICO', 'MEDIANO', 'GRANDE', 'MULTIPLE') if gr.get(k)})
         fin = d['hechas'] == d['total']; d['fin'] = fin; c = json.dumps(d, sort_keys=True)
-        if c != ult or time.time() - tp > 170:
-            if publica({**d, 'hora': mx().strftime('%Y-%m-%d %H:%M:%S')}):
+        rapido = not fin or time.time() < prueba
+        if c != ult or rapido or time.time() - tp > 170:
+            if publica({**d, 'hora': mx().strftime('%Y-%m-%d %H:%M:%S')}, tramo if rapido else None):
                 if c != ult: print(mx().strftime('%H:%M'), f"{d['hechas']}/{d['total']}", flush=True)
                 ult = c; tp = time.time()
             else: print('no se pudo publicar', flush=True)
         if mx().hour >= 21: return print('fin del día')
         if time.time() - T0 > LIMITE: open(os.environ['GITHUB_OUTPUT'], 'a').write('seguir=1\n'); return print('relevo')
-        time.sleep(CADA)
+        espera()
 main()
