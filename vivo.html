@@ -51,7 +51,7 @@ h2{font-size:17px;margin:0 0 12px}
 .av u{display:block;height:16px;background:#e8ecf4;border-radius:8px;overflow:hidden;text-decoration:none}.av u i{display:block;height:100%;border-radius:8px;background:#2f6fd6;transition:width 1s ease}.av.ya u i{background:#1f9d57}.vivo .av:not(.ya) u i{background:repeating-linear-gradient(120deg,#2f6fd6 0 14px,#4a86e4 14px 28px);background-size:33px 100%;animation:ry 1s linear infinite}@keyframes ry{to{background-position-x:32.3px}}
 .gt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.gt button{min-height:42px;padding:0 14px;border:1px solid #cfd6e4;border-radius:99px;background:#fff;font-size:14px}.gt button.on{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
 .f{display:grid;grid-template-columns:4.6em 1fr auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #edf0f5;font-size:14.5px}.f span{overflow-wrap:anywhere}.f span small{display:block;color:var(--mute);font-size:13px}.f em{font-style:normal;font-weight:700}
-.no{color:var(--mute);margin:10px 0 0;font-size:13px}.all{display:block;text-align:center;padding:14px;color:#1f55b0}
+.no{color:var(--mute);margin:10px 0 0;font-size:13px}.all{display:block;text-align:center;padding:14px;color:#1f55b0}.car{background:var(--red);color:#fff;font-weight:700;text-decoration:none;border-radius:99px;max-width:420px;margin:4px auto}
 @media(min-width:900px){.w{max-width:1080px}.hero{display:grid;grid-template-columns:300px 1fr;gap:10px 44px;align-items:center;margin-top:8px}.ring{width:270px}.ring b{font-size:78px}.ring b.cien{font-size:64px}.rep{margin:14px 0 0}.fr{text-align:start}main{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}main section{margin:0}main .all,main .an{grid-column:1/-1}.cols .z{height:210px}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
@@ -78,6 +78,7 @@ h2{font-size:17px;margin:0 0 12px}
   <section id="sp"><h2 id="h1"></h2><div id="pl"></div></section>
   <section class="an" id="sf"><h2 id="h4"></h2><div class="gt" id="gt"></div><div id="fa"></div></section>
   <p class="no an" id="nt"></p>
+  <a class="all car" href="carrera.html" id="carr"></a>
   <a class="all" href="./" id="all"></a>
 </main>
 <script>
@@ -121,7 +122,7 @@ function fiesta() { if (CAL) return; const c = $('cf'), r = c.getBoundingClientR
   const f = q => { const dt = Math.min(.04, (q - u) / 1000); u = q; x.clearRect(0, 0, r.width, r.height); const e = (q - t0) / 2200; if (e >= 1) return; x.globalAlpha = Math.min(1, 2.200 * (1 - e)); P.forEach(p => { p.vy += 420 * dt; p.vx *= .985; p.x += p.vx * dt; p.y += p.vy * dt; p.g += 7 * dt; x.save(); x.translate(p.x, p.y); x.rotate(p.g); x.fillStyle = p.c; x.fillRect(-p.w / 2, -p.w / 4, p.w, p.w / 2); x.restore(); }); requestAnimationFrame(f); }; requestAnimationFrame(f); }
 function botones(d) { const b = $('rep'), t = T[L]; b.hidden = CAL || !d || d.M.length < 5; b.lastElementChild.textContent = AN ? t.sal2 : d && d.vivo ? t.rep2 : t.rep; $('ico').setAttribute('d', AN ? 'M0 0l5 6-5 6zM6 0l6 6-6 6z' : 'M2 0l10 6-10 6z'); }
 function pinta() {
-  const t = T[L]; document.documentElement.lang = L; $('tt').textContent = t.t; $('all').textContent = t.full; $('nt').textContent = t.nt; t.h.forEach((x, i) => $('h' + (i + 1)).textContent = x); document.querySelectorAll('#seg button').forEach((b, i) => { b.textContent = t.m[i]; b.classList.toggle('on', b.dataset.m === MT); });
+  const t = T[L]; document.documentElement.lang = L; $('tt').textContent = t.t; $('all').textContent = t.full; $('carr').textContent = {es:'La carrera del día', en:'The race of the day', zh:'今日竞速'}[L]; $('nt').textContent = t.nt; t.h.forEach((x, i) => $('h' + (i + 1)).textContent = x); document.querySelectorAll('#seg button').forEach((b, i) => { b.textContent = t.m[i]; b.classList.toggle('on', b.dataset.m === MT); });
   document.querySelectorAll('#lang button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
   const D = dias(), V = $('viv'), vt = V.lastElementChild; ['sd','sh','sg','sp','sf'].forEach(i => $(i).hidden = !D.length);
   if (!D.length) { V.className = 'viv no'; vt.textContent = ERR ? t.err : '…'; botones(null); return; }
