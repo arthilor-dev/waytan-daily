@@ -22,7 +22,7 @@ def agregadas(F, ya):
         x = j.get('data') or []; L += x; p += 1
         if not x or len(L) >= int(j.get('totalCount') or 0): break
     return sorted({o['order_code'] for o in L if o['order_code'] not in ya and not o['order_code'].upper().startswith('TEST') and str(o['order_status']) in ('4', '5', '6', '7', '8')
-                   and str(o.get('intercept_status') or '0') in ('0', '') and (m := re.match(r'PL\d(\d{6})', str(o.get('picking_code') or ''))) and m[1] in PLs})
+                   and str(o.get('intercept_status') or '0') in ('0', '', '3') and (m := re.match(r'PL\d(\d{6})', str(o.get('picking_code') or ''))) and m[1] in PLs})
 def fila(o, tam, quien):
     it = [(x['product_barcode'], int(float(x['op_quantity']))) for x in o.get('order_product') or []]; n = sum(q for _, q in it)
     return dict(orden=o['order_code'], picking_list=o['picking_code'], piezas=n, cliente=o['customer_code'], skus=', '.join(f'{s}×{q}' for s, q in it), surtidor=quien.get(tam.get(it[0][0]) or '-', 'Agregados') if n == 1 else 'Encargado')
@@ -73,7 +73,7 @@ def main():
             espera(); continue
         B = []
         for x in O:
-            o = W[x['orden']]; s = str(o['order_status']); inter = str(o.get('intercept_status') or '0') not in ('0', '') and s != '8'
+            o = W[x['orden']]; s = str(o['order_status']); inter = str(o.get('intercept_status') or '0') not in ('0', '', '3') and s != '8'
             e = 'x' if s in ('0', '14') or inter else 'd' if s == '8' else 'e' if s == '7' else 's' if s == '6' else 'p'
             if e in 'de' and x['orden'] not in H:   # update_time viene en hora de China; al dar salida cambia, por eso solo se usa si apenas se etiquetó
                 try: h = dt.datetime.strptime(str(o['update_time'])[:19], '%Y-%m-%d %H:%M:%S') - dt.timedelta(hours=14)
