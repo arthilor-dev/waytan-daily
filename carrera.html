@@ -54,7 +54,7 @@ zh:{h1:'今日竞速',sub:'从第一张面单同时出发，最先打包完的�
 p1:'最近一天的表现',p2:(d,k,n,r)=>`${d}的速度在 ${n} 个超过100单的工作日中<mark>排名第 ${k}</mark>：每小时 ${r} 单。`,p2b:d=>`${d}已达到最佳水平。`,p3:(a,b,q)=>`最后 ${q} 单用了 ${a} 分钟里的 ${b} 分钟，这里还可以节省时间。`,
 s1:'明天几点能完成？',s2:'拖动滑块，时间马上更新。',l1:'订单数',l2:'开始拣货时间',l3:'从拣货到第一张面单的分钟数',l4:'每小时单数',l5:t=>`拣货时同步处理多件订单（最近一天占了最后 ${t} 分钟）`,r1:'预计完成时间',r3:(d,x)=>d>4?`比平常早 ${x}`:d<-4?`比平常晚 ${x}`:'和平常一样',
 k1:'团队纪录',k:['最快速度','一小时最多订单','最多订单'],u:['单/小时','单','单'],no:n=>`统计 12月1日以来的 ${n} 天。时间取自 WMS 每张面单，表示打单时间，不是封箱时间。后来追加的订单不计入。`,vv:'查看实时进度',loc:'zh-CN'}};
-let lg='es';try{lg=localStorage.wl||''}catch{}if(!W[lg])lg=/^zh/.test(navigator.language)?'zh':/^en/.test(navigator.language)?'en':'es';
+let lg='es';try{lg=localStorage.getItem('kpi-surtido-lang')||'zh'}catch{}if(!W[lg])lg='zh';
 const w=()=>W[lg],fd=f=>new Date(f+'T12:00').toLocaleDateString(w().loc,{day:'numeric',month:lg=='zh'?'numeric':'short'}),du=m=>{m=Math.round(m);const h=Math.floor(m/60),n=m%60;return lg=='zh'?(h?h+' 小时':'')+(n||!h?(h?' ':'')+n+' 分钟':''):(h?h+' h':'')+(n||!h?(h?' ':'')+n+' min':'')};
 let sel=[last,best,PF],raf=0,t0=0,cur=0,MX=0,run=false;const col=['#fff','#f5c044','#35d984','#8fb4ff','#ff9aa8','#c7b3ff'],SP=13000;
 const truck=c=>`<svg viewBox="0 0 58 34" aria-hidden="true"><rect y="2" width="37" height="24" rx="2" fill="${c}"/><path d="M39 9h10l7 9v8H39z" fill="${c}"/><path d="M42 12h6l5 6H42z" fill="#0b1b45"/><path d="M6 14h25" stroke="#0b1b45" stroke-width="3" opacity=".35"/><circle cx="11" cy="28" r="5" fill="#0b1b45" stroke="#fff" stroke-width="2"/><circle cx="46" cy="28" r="5" fill="#0b1b45" stroke="#fff" stroke-width="2"/></svg>`;
@@ -72,7 +72,8 @@ $('nO').value=Math.round(med(C.slice(-5).map(d=>d.n)));$('nH').value='09:45';$('
 function text(){document.documentElement.lang=lg;[...$('lang').children].forEach(b=>b.classList.toggle('on',b.dataset.l==lg));const o=w();for(const k of['h1','sub','cl','p1','s1','s2','l1','l2','l3','l4','r1','k1'])$(k).textContent=o[k];$('l5').textContent=o.l5(T);$('l5').parentNode.hidden=!T;btn();
  const rr=G.length;$('p2').innerHTML=o.p2(fd(last.f),rk,rr,Math.round(last.r));$('p3').textContent=o.p3(last.fin,last.fin-last.c,last.n-Math.floor(last.n*.85));
  $('rc').innerHTML=[[Math.round(bR.r),bR],[bH.h,bH],[bN.n,bN]].map(([v,d],i)=>`<div><small>${o.k[i]}</small><b>${v}</b><small>${o.u[i]}<br>${fd(d.f)}</small></div>`).join('');$('no').innerHTML=o.no(C.length)+` <a href="vivo.html">${o.vv}</a>`;lanes();sim()}
-$('lang').onclick=e=>{const b=e.target.closest('[data-l]');if(b){lg=b.dataset.l;try{localStorage.wl=lg}catch{}text()}};
+$('lang').onclick=e=>{const b=e.target.closest('[data-l]');if(b){lg=b.dataset.l;try{localStorage.setItem('kpi-surtido-lang',lg)}catch{}text()}};
 addEventListener('resize',()=>draw(cur));text();if(matchMedia('(prefers-reduced-motion:reduce)').matches)draw(MX);else go();
 })();
-</script></body></html>
+</script><script src="menu.js"></script>
+</body></html>

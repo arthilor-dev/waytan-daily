@@ -47,7 +47,7 @@ h2{font-size:17px;margin:0 0 12px}
 @keyframes sube{from{transform:scaleY(0)}}
 .dice{margin:14px 0 0;padding:12px 14px;border-radius:10px;background:#f3f6fc;font-size:15px}.dice b{color:var(--ink)}.dice .up{color:#137a45;font-weight:700}.dice .dn{color:#b3122a;font-weight:700}
 .med{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.med:empty{display:none}.med span{display:inline-flex;align-items:center;gap:6px;background:#fff3d1;color:#6b4a00;border-radius:99px;padding:4px 12px 4px 8px;font-size:13px;font-weight:700}.med svg{width:16px;height:16px}
-.hs{display:flex;align-items:flex-end;gap:3px;height:140px}.hs div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:11.5px}.hs i{width:100%;max-width:44px;background:linear-gradient(#5b93ea,#2f6fd6);border-radius:4px 4px 0 0;margin:2px 0 5px;transition:height .25s}.hs .on i{background:var(--red)}.hs span{color:var(--mute);font-size:11px;height:15px;white-space:nowrap}
+.hs{display:flex;align-items:flex-end;gap:3px;height:140px}.hs div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:13px}.hs i{width:100%;max-width:44px;background:linear-gradient(#5b93ea,#2f6fd6);border-radius:4px 4px 0 0;margin:2px 0 5px;transition:height .25s}.hs .on i{background:var(--red)}.hs span{color:var(--mute);font-size:13px;height:15px;white-space:nowrap}
 .av{padding:9px 0}.av p{display:flex;justify-content:space-between;gap:10px;margin:0 0 6px;font-size:15px}.av p b{white-space:nowrap}.av small{display:block;color:var(--mute);font-size:13px;margin-top:5px}
 .av u{display:block;height:16px;background:#e8ecf4;border-radius:8px;overflow:hidden;text-decoration:none}.av u i{display:block;height:100%;border-radius:8px;background:#2f6fd6;transition:width 1s ease}.av.ya u i{background:#1f9d57}.vivo .av:not(.ya) u i{background:repeating-linear-gradient(120deg,#2f6fd6 0 14px,#4a86e4 14px 28px);background-size:33px 100%;animation:ry 1s linear infinite}@keyframes ry{to{background-position-x:32.3px}}
 .gt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.gt button{min-height:42px;padding:0 14px;border:1px solid #cfd6e4;border-radius:99px;background:#fff;font-size:14px}.gt button.on{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
@@ -179,5 +179,6 @@ async function trae() { try { const q = await fetch('data/pausas.csv?t=' + Date.
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { mira(); trae(); } }); setInterval(() => { if (!document.hidden) mira(); }, 10000); setInterval(() => { if (!AN) pinta(); }, 20000); setInterval(trae, 6e5);
 pinta(); mira(); trae();
 </script>
+<script src="menu.js"></script>
 </body>
 </html>

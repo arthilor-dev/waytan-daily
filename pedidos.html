@@ -39,7 +39,7 @@ h2{font-size:16px;margin:0 0 12px;padding-left:10px;border-left:3px solid #c8102
 .bars{display:flex;align-items:flex-end;gap:4px;height:190px}
 .bars button{flex:1;min-width:0;height:100%;border:0;background:none;padding:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:12px;font-variant-numeric:tabular-nums}
 .bars i{display:block;width:100%;max-width:52px;background:#a9bddf;border-radius:3px 3px 0 0;margin:3px 0 6px}
-.bars .on i{background:#c8102e}.bars .on{font-weight:700}.bars span{color:#5d6985;font-size:11px;white-space:nowrap}
+.bars .on i{background:#c8102e}.bars .on{font-weight:700}.bars span{color:#5d6985;font-size:13px;white-space:nowrap}
 .r{display:grid;grid-template-columns:7.2em 1fr 3.6em;gap:10px;align-items:center;padding:7px 0;font-size:15px}
 .r u{display:block;height:12px;background:#eef1f6;border-radius:3px;text-decoration:none;overflow:hidden}.r u i{display:block;height:100%;background:#2f6fd6}
 .r b{text-align:end;font-variant-numeric:tabular-nums}
@@ -113,11 +113,12 @@ async function carga() {
     const [des, ord, can] = await Promise.all(['despachos', 'ordenes', 'canceladas'].map(g)), v = new Set(des.map(x => x.orden)), c = new Set(can.map(x => x.orden));
     try { REV = await g('revision'); } catch (e) { REV = []; }
     let pen = []; try { pen = await g('pendientes'); } catch (e) {}
-    const enO = new Set(ord.map(x => x.orden));
-    R = des.map(x => ({...x, e:1})).concat(ord.concat(pen.filter(x => !enO.has(x.orden))).filter(x => !v.has(x.orden) && !c.has(x.orden))); pinta();
+    const enO = new Set(ord.map(x => x.orden)), conS = new Set(ord.concat(des).map(x => x.fecha));   // si el día ya tiene surtido, lo que sigue abierto solo sale en "Por enviar"
+    R = des.map(x => ({...x, e:1})).concat(ord.concat(pen.filter(x => !enO.has(x.orden) && !conS.has(x.fecha))).filter(x => !v.has(x.orden) && !c.has(x.orden))); pinta();
   } catch (e) { if (!R.length) { $('num').textContent = '–'; $('st').textContent = T[L].err; } } }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) carga(); });
 pinta(); carga();
 </script>
+<script src="menu.js"></script>
 </body>
 </html>
