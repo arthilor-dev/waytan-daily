@@ -234,7 +234,7 @@ mes,cliente,estado,ordenes
 2026-12,SXCD2026,Jalisco,1
 2026-12,SXCD2026,Puebla,1
 2026-12,SXCD2026,Sinaloa,1
-2026-12,TODOS,1,6
+2026-12,TODOS,1,10
 2026-12,TODOS,Aguascalientes,65
 2026-12,TODOS,Baja California,119
 2026-12,TODOS,Baja California Sur,36
@@ -301,4 +301,4 @@ mes,cliente,estado,ordenes
 2026-12,WUBEN,Veracruz,43
 2026-12,WUBEN,Yucatán,10
 2026-12,WUBEN,Zacatecas,10
-2026-12,YAHELIAN,1,6
+2026-12,YAHELIAN,1,10
