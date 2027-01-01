@@ -193,6 +193,7 @@ footer{color:var(--mute);font-size:13px;padding:0 0 32px}
     <section data-g="hoy" class="card" id="en-s">
       <h2><span class="es">Entregado a la paquetería</span><span class="en">Handed to carriers</span><span class="zh">已交付快递公司</span></h2>
       <p class="sub" id="en-sub"></p><div class="scroll"><table><tbody id="en-tb"></tbody></table></div>
+      <p style="margin:14px 0 0"><a id="en-a" href="comprobantes.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:99px;color:inherit;text-decoration:none;font-weight:600">🔒&nbsp;<span class="es">Ver comprobantes</span><span class="en">View proofs</span><span class="zh">查看凭证</span></a></p>
     </section>
     <section data-g="hoy" class="card" id="cg-s">
       <style>.cg-m{display:flex;gap:8px;margin:8px 0 12px}.cg-m button{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:99px;background:none;color:inherit;font:inherit;font-size:14px;cursor:pointer}.cg-m button.on{background:var(--ink);color:var(--panel);font-weight:700}.cg-n{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;margin:0 0 10px}.cg-n b{font-size:22px}.cg-b{display:flex;align-items:flex-end;gap:2px;height:170px;border-bottom:1px solid var(--line)}.cg-b button{flex:1;min-width:0;height:100%;padding:0;border:0;background:none;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;cursor:pointer;font:inherit;font-size:13px;color:inherit}.cg-b span{white-space:nowrap;font-weight:700}.cg-b i{display:block;width:100%;max-width:26px;background:#a9bcdf;border-radius:4px 4px 0 0}.cg-b .on i{background:#c8102e}.cg-x{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}</style>
@@ -673,6 +674,7 @@ function drawEntregas() {
   const S = {}; (DATA.hist_paq_dia || []).filter(x => x.cliente === 'TODOS' && x.fecha === F).forEach(x => S[x.paq] = (S[x.paq] || 0) + +x.ordenes);
   const P = {escaner:{es:'Total en su escáner',en:'Total on their scanner',zh:'快递扫描枪总数'}, guias:{es:'Lista con guías',en:'List of tracking numbers',zh:'含运单号清单'}, total:{es:'Solo el total',en:'Total only',zh:'仅总数'}};
   $('en-sub').textContent = `${fd(F)}. ${{es:'Paquetes que cada paquetería confirmó recibir, contra los despachados.',en:'Packages each carrier confirmed, against shipped.',zh:'各快递公司确认收到的包裹数与发货数对比。'}[L]}`;
+  $('en-a').href = 'https://arthilor-dev.github.io/waytan-daily/comprobantes.html?d=' + F;
   $('en-tb').innerHTML = [...new Set([...Object.keys(S), ...R.map(x => x.paqueteria)])].map(k => { const e = R.find(x => x.paqueteria === k), n = S[k] || 0, ok = e && +e.recibidos === n;
     const m = !e ? {es:'Sin comprobante',en:'No proof yet',zh:'暂无凭证'}[L] : ok ? {es:'✓ Completo',en:'✓ Complete',zh:'✓ 一致'}[L] : {es:'⚠ No cuadra',en:'⚠ Mismatch',zh:'⚠ 不一致'}[L];
     return `<tr><td><b>${esc(k)}</b><br><small>${e ? esc(P[e.prueba][L]) + (e.hora ? ' · ' + esc(e.hora) : '') : ''}</small></td><td>${e ? fmt(+e.recibidos) : '—'} / ${fmt(n)}</td><td style="font-weight:600${ok ? '' : ';color:var(--acc)'}">${m}</td></tr>`; }).join('');
